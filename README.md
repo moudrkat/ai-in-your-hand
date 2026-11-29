@@ -7,6 +7,16 @@ what you made. In a hurry? **[Train a model in Colab](https://colab.research.goo
 no board, free GPU, about five minutes for both. · [The course as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
 
+**They really said this** (on the chip, unless marked):
+
+| you said | it said |
+|---|---|
+| *jeď, dokud nebudeš 10 cm od překážky* | Franta: **\*hlidam\* VRRRM! STOP!** and drove to the obstacle |
+| *znáš chatgpt?* | Franta: **oni jsou velci.** |
+| *do what i asked you last time again* | Franta: **I forget everything** |
+| *do a little dance*, `angry` at 0.6 | Franta: **no!** (measured on a computer) |
+| *vstávej už* | Libuše, a lamp: **jeste 5 minut...** (Colab) |
+
 **You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
 
 - make a $10 chip write programs from your sentences, and run them;
