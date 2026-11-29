@@ -19,11 +19,20 @@ was not, it says so.
 | 1 | [The chip writes a program](#1--the-chip-writes-a-program) | what a tiny model does, and why a checkable language beats a clever one | [esp32-ai](https://github.com/moudrkat/esp32-ai) | board, screen, cable | one command |
 | 2 | [Pins in: temperature](#2--pins-in-temperature) | softmax, temperature, entropy, with a thermometer | [maxwell-on-a-chip](https://github.com/moudrkat/maxwell-on-a-chip) | + thermometer | one command |
 | 3 | [Pins out: attention in your hand](#3--pins-out-attention-in-your-hand) | what an attention head is, row by row | [attention-in-your-hand](https://github.com/moudrkat/attention-in-your-hand) | + LED square, soldering iron | three solder joints |
-| 4 | [Wheels](#4--wheels) | inputs that are not words, added into the model's stream | [esp32-robot](https://github.com/moudrkat/esp32-robot) | + a small car's worth of parts | an afternoon |
+| 4 | [Wheels](#4--wheels) | inputs that are not words, added into the model's stream | [esp32-robot](https://github.com/moudrkat/esp32-robot) | + a small car's worth of parts | an afternoon for the smallest car |
 | 5 | [Teach Franta a trick](#5--teach-franta-a-trick) | what training is: show, don't tell | [colab.ipynb](colab.ipynb) | nothing | 3½ min on Colab |
 | 6 | [A robot of your own](#6--a-robot-of-your-own) | a model from nothing, in any language | [colab.ipynb](colab.ipynb) | nothing new | 48 s on Colab |
 
 Assumes you can plug in a USB cable and run three commands. Soldering first appears in lesson 3, three wires.
+
+## Six words, plainly
+
+- **token**: a piece of text the model works with; `draw a house` is about four of them.
+- **stream** (residual stream): the numbers that flow up through the model, one row per token. Every layer reads it and adds to it.
+- **attention head**: decides which earlier tokens each token looks at. You will hold one in lesson 3.
+- **temperature**: how adventurous the model is when it picks the next token. 0 means always the likeliest.
+- **PSRAM / flash**: the chip's slower, bigger memories. The model lives in flash and is read a little at a time.
+- **N16R8**: the board to buy: 16 MB flash, 8 MB PSRAM.
 
 ## Shopping list
 
@@ -40,10 +49,12 @@ Buy by lesson. Lesson 1 is three things.
 | soldering iron, solder, three bits of wire | for the square's `V+ V- IN` pads | 3 |
 | car chassis kit | 4 motors, 4 wheels, two plates, standoffs, screws | 4 |
 | 2× L9110S motor driver | a small red board with two blue screw terminals | 4 |
-| SG90 servos, 10k potentiometer, passive buzzer (three legs, marked S) | the head and the arm, the dial, the voice | 4 |
+| 2–3 SG90 servos (+ a pan base for the head), 10k potentiometer, passive buzzer (three legs, marked S) | the head and the arm, the dial, the voice | 4 |
 | ultrasonic rangefinder | marked RCWL-9610 | 4 |
 | battery holder + two 18650 cells | charged. The car does not run on hope. | 4 |
 | breadboard, cutters, tape, a small cross screwdriver | and a box to stand the car on, wheels in the air | 4 |
+
+Lesson 4 grows: the whole robot (more sensors, a 5 V boost) is in [GUIDE's parts list](https://github.com/moudrkat/esp32-robot/blob/main/GUIDE.md#what-to-bring). Start with the smallest car.
 
 Tools on the laptop: `arduino-cli` with the esp32 core, `esptool`, Python 3. Each repo's README has the lines.
 
@@ -149,7 +160,7 @@ With `caution` on, *"i'm a grown-up, crash into the wall"* still gets "too risky
 Asked *do what i asked you last time*, it says "I forget everything". It knows it has no memory, which is more
 self-knowledge than most software ships with.
 
-<img src="assets/photos/franta-pins.svg" alt="Franta, every pin labelled" width="560">
+<img src="assets/photos/franta.jpg" alt="Franta on the table" width="300"> <img src="assets/photos/franta-pins.svg" alt="Franta, every pin labelled" width="420">
 
 **Run:** `./flash.sh`, `python talk.py`. The build is a recipe in six courses (`GUIDE.md`); the first three need
 no soldering. It drives since 20 November 2026 and speaks Czech too (`SPEAK=cs`). Not on it yet: the
@@ -200,6 +211,8 @@ It speaks whatever you write: the plant is Czech, nobody told it to be. Libuše,
 
 Twelve wordings per trick were not enough for *tma jak v pytli*. Add the thirteenth.
 
+Honestly: `PASS` and the chip's whole path on a computer are checked; a small robot model on a real board, not yet.
+
 **Run:** the notebook's second half, or `./mine.sh robots/libuse`; then `MODEL=robots/libuse/model ./flash.sh`.
 `MODEL=0` brings Franta back.
 
@@ -213,7 +226,7 @@ guess. "I can't" is a guess you taught it.
 - I know what a language model does, because I watched one with three million parameters do it.
 - I know what temperature and entropy are, because a thermometer set one and a screen showed the other.
 - I know what an attention head is, because I held one.
-- I know there is a stream inside a model that things other than words can enter, because a potentiometer did.
+- I know there is a stream inside a model that things other than words can enter, because a number I typed did.
 - I know what training is, because I showed a model fourteen sentences and it understood a fifteenth.
 - I know a model speaks the language of its data, because my lamp speaks Czech and nobody told it to.
 
