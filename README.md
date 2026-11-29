@@ -15,7 +15,7 @@ no board, free GPU, about five minutes for both. · [The course as a page](https
 | *znáš chatgpt?* | Franta: **oni jsou velci.** |
 | *do what i asked you last time again* | Franta: **I forget everything** |
 | *do a little dance*, `angry` at 0.6 | Franta: **no!** (measured on a computer) |
-| *vstávej už* | Libuše, a lamp: **jeste 5 minut...** (Colab) |
+| *umyj nádobí* | a Czech plant: **to neumim** (computer) |
 
 **You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
 
@@ -213,35 +213,33 @@ robot and dance"*, which he never saw, and he dances. He forgets a little of the
 
 ## 6 · A robot of your own
 
-<img src="assets/kytka.svg" alt="" height="60" align="left"> <img src="assets/libuse.svg" alt="" height="60" align="left">
+<img src="assets/kytka.svg" alt="" height="60" align="left">
 **kytka:** *"Ahoj. I'm a plant. I only know what you told me, and I'm thirsty."*
 <br clear="left">
 
-Not a car. A plant that complains, a lamp with opinions. Its parts are Franta's, so the little language is its
+Not a car. A plant that complains, a cat feeder with moods. Its parts are Franta's, so the little language is its
 whole world. Write its tricks in any language, and a 1M model learns them from nothing: **48 seconds** on Colab,
 under four minutes with no GPU at all. At the end the chip's own C code must agree with PyTorch: `PASS` means the
 chip will compute what you trained.
 
-It speaks whatever you write: the plant is Czech, nobody told it to be. Libuše, a lamp, got 6 of 10 new sentences:
+It speaks whatever you write: the plant is Czech, nobody told it to be. It got 6 of 8 sentences it never saw:
 
-| you say | Libuše |
+| you say | the plant |
 |---|---|
-| *rozsviť mi tu* | lights up |
-| *vstávej už* | "jeste 5 minut..." |
-| *jsi hodná holka* | a heart, and a little tune |
-| *uvař mi čaj* | turns blue: "klid a mir" |
-| *je tady tma jak v pytli* | "jsem jen lampa" |
+| *chtěla bys zalít* | checks its soil |
+| *zazpívej písničku* | sings |
+| *už spinkej* | lights off, "zzz" |
+| *umyj nádobí* | "to neumim" |
+| *ahoj kytko* | checks its soil (should have waved) |
 
-Twelve wordings per trick were not enough for *tma jak v pytli*. Add the thirteenth.
+Twelve wordings per trick are not many. Add more and it guesses better.
 
-Honestly: `PASS` and the chip's whole path on a computer are checked; a small robot model on a real board, not yet.
-
-**Run:** the notebook's second half, or `./mine.sh robots/libuse`; then `MODEL=robots/libuse/model ./flash.sh`.
+**Run:** the notebook's second half, or `./mine.sh robots/kytka`; then `MODEL=robots/kytka/model ./flash.sh`.
 `MODEL=0` brings Franta back.
 
 **Try:** give a trick one wording only. How many does it need before it guesses?
 
-**You can say:** the model has no idea it is a lamp. It knows the sentences it was shown, and everything else is a
+**You can say:** the model has no idea it is a plant. It knows the sentences it was shown, and everything else is a
 guess. "I can't" is a guess you taught it.
 
 ## After six lessons
@@ -251,7 +249,7 @@ guess. "I can't" is a guess you taught it.
 - I know what an attention head is, because I held one.
 - I know there is a stream inside a model that things other than words can enter, because a number I typed did.
 - I know what training is, because I showed a model fourteen sentences and it understood a fifteenth.
-- I know a model speaks the language of its data, because my lamp speaks Czech and nobody told it to.
+- I know a model speaks the language of its data, because my plant speaks Czech and nobody told it to.
 
 ## Credits and licence
 
