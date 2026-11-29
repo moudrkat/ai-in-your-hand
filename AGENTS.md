@@ -20,6 +20,19 @@ Every number in `README.md` is measured; if theirs differ, show both.
 Clone the repo of the lesson next to this one and run its commands from its root. Each has `THIRD_PARTY.md`
 for what is slvDev's.
 
+## Buying the parts, where the user lives
+
+Before anything is ordered, ask which country the user is in and which lessons they want to do now (lesson 1 is three
+things; 5 and 6 need nothing). Then, for each part in the README's shopping list:
+
+- Search shops that deliver there: a local electronics shop first (e.g. LaskaKit in Czechia, Botland in Poland,
+  Pimoroni/The Pi Hut in the UK, Adafruit/DigiKey in the US), and AliExpress as the cheap, slow option.
+- Use the exact names from the list. The board must say **N16R8** (16 MB flash, 8 MB PSRAM); an N8R2 or a plain
+  ESP32 will not hold the model. The rangefinder should be the 3.3 V kind (RCWL-9610).
+- Show a short table: part, shop, link, price in their currency, delivery time. Say which prices you saw and which
+  you could not check.
+- Never buy anything yourself or enter payment details. The user orders.
+
 ## Setup that is the same everywhere
 
 - `arduino-cli core install esp32:esp32` and `arduino-cli lib install "Adafruit SSD1306" "Adafruit GFX Library"`.

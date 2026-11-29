@@ -45,21 +45,24 @@ Assumes you can plug in a USB cable and run three commands. Soldering first appe
 
 Buy by lesson. Lesson 1 is three things.
 
-| part | what to look for | lesson |
-|---|---|---|
-| ESP32-S3 board | 16 MB flash + 8 MB PSRAM, sold as **N16R8**. Other ESP32s will not hold the model. | 1 |
-| OLED screen | 0.96", 128×64, I2C, four pins (VCC GND SCL SDA) | 1 |
-| USB cable | a data one. The charging-only kind looks identical and teaches patience. | 1 |
-| dupont wires | female–female, male–female, male–male; ten of each | 1 |
-| SHT40 thermometer | the small I2C breakout | 2 |
-| 8×8 WS2812B LED square | "64 RGB LEDs, only ONE pin", it says on the back. It comes without pins. | 3 |
-| soldering iron, solder, three bits of wire | for the square's `V+ V- IN` pads | 3 |
-| car chassis kit | 4 motors, 4 wheels, two plates, standoffs, screws | 4 |
-| 2× L9110S motor driver | a small red board with two blue screw terminals | 4 |
-| 2–3 SG90 servos (+ a pan base for the head), 10k potentiometer, passive buzzer (three legs, marked S) | the head and the arm, the dial, the voice | 4 |
-| ultrasonic rangefinder | marked RCWL-9610 | 4 |
-| battery holder + two 18650 cells | charged. The car does not run on hope. | 4 |
-| breadboard, cutters, tape, a small cross screwdriver | and a box to stand the car on, wheels in the air | 4 |
+| part | what to look for | lesson | find it | price |
+|---|---|---|---|---|
+| ESP32-S3 board | 16 MB flash + 8 MB PSRAM, sold as **N16R8**. Other ESP32s will not hold the model. | 1 | [AliExpress](https://www.aliexpress.com/w/wholesale-ESP32-S3-N16R8.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=ESP32-S3) | about $7–14 |
+| OLED screen | 0.96", 128×64, I2C, four pins (VCC GND SCL SDA) | 1 | [AliExpress](https://www.aliexpress.com/w/wholesale-OLED-0.96-I2C-SSD1306.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=OLED+0.96) |  |
+| USB cable | a data one. The charging-only kind looks identical and teaches patience. | 1 |  |  |
+| dupont wires | female–female, male–female, male–male; ten of each | 1 | [AliExpress](https://www.aliexpress.com/w/wholesale-dupont-jumper-wires.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=dupont) |  |
+| SHT40 thermometer | the small I2C breakout | 2 | [AliExpress](https://www.aliexpress.com/w/wholesale-SHT40-I2C.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=SHT40) |  |
+| 8×8 WS2812B LED square | "64 RGB LEDs, only ONE pin", it says on the back. It comes without pins. | 3 | [AliExpress](https://www.aliexpress.com/w/wholesale-WS2812B-8x8-matrix.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=WS2812B+8x8) |  |
+| soldering iron, solder, three bits of wire | for the square's `V+ V- IN` pads | 3 |  |  |
+| car chassis kit | 4 motors, 4 wheels, two plates, standoffs, screws | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-4WD-robot-chassis.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=podvozek+4WD) | €16 at LaskaKit |
+| 2× L9110S motor driver | a small red board with two blue screw terminals | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-L9110S.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=L9110S) |  |
+| 2–3 SG90 servos (+ a pan base for the head) | the head and the arm | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-SG90-servo.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=SG90) | €2.40 each at LaskaKit |
+| 10k potentiometer, passive buzzer (three legs, marked S) | the dial, the voice | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-passive-buzzer-module.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=bzu%C4%8D%C3%A1k) |  |
+| ultrasonic rangefinder | marked RCWL-9610 (works on 3.3 V) | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-RCWL-9610.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=RCWL-9610) |  |
+| battery holder + two 18650 cells | charged. The car does not run on hope. | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-18650-battery-holder-2.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=18650+dr%C5%BE%C3%A1k) |  |
+| breadboard, cutters, tape, a small cross screwdriver | and a box to stand the car on, wheels in the air | 4 |  |  |
+
+Prices checked in November 2026 where shown; the rest are small parts, compare a couple of shops. The board is the one to get right: **N16R8**.
 
 Lesson 4 grows: the whole robot (more sensors, a 5 V boost) is in [GUIDE's parts list](https://github.com/moudrkat/esp32-robot/blob/main/GUIDE.md#what-to-bring). Start with the smallest car.
 
