@@ -7,7 +7,7 @@ what you made. In a hurry? **[Train a model in Colab](https://colab.research.goo
 no board, free GPU, about five minutes for both. · [The course as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
 
-**After this course you can:**
+**You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
 
 - make a $10 chip write programs from your sentences, and run them;
 - set a model's temperature with your finger and watch its words fall apart;
