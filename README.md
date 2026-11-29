@@ -17,7 +17,7 @@ no board, free GPU, about five minutes for both. · [The course as a page](https
 | *do a little dance*, `angry` at 0.6 | Franta: **no!** (measured on a computer) |
 | *umyj nádobí* | a Czech plant: **to neumim** (computer) |
 
-**You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
+**Open source, all of it, free.** Code MIT, text CC BY; the models, the data rules and every measurement are in the repos. **You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
 
 - make a $10 chip write programs from your sentences, and run them;
 - set a model's temperature with your finger and watch its words fall apart;
