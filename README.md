@@ -32,6 +32,9 @@ was not, it says so.
 
 Assumes you can plug in a USB cable and run three commands. Soldering first appears in lesson 3, three wires.
 
+**Have a coding agent?** Clone this repo, open it in Claude Code, Codex or Cursor and say *"walk me through lesson 1"*.
+`AGENTS.md` tells it what to run, what to wire, what not to touch, and how to find the parts in your country.
+
 ## Six words, plainly
 
 - **token**: a piece of text the model works with; `draw a house` is about four of them.
