@@ -7,9 +7,16 @@ what you made. In a hurry? **[Train a model in Colab](https://colab.research.goo
 no board, free GPU, about five minutes for both. · [The course as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
 
-A language model on a chip that fits in your palm. It writes a program and the chip runs it. A thermometer sets
-its temperature. Its attention head glows on 64 LEDs. Then it gets wheels. Then you train your own. Six lessons,
-and after each one you own a finished thing and can stop with a clear conscience.
+**After this course you can:**
+
+- make a $10 chip write programs from your sentences, and run them;
+- set a model's temperature with your finger and watch its words fall apart;
+- hold an attention head in your hand, on 64 LEDs;
+- build a robot you talk to, with a dial into its head;
+- teach it a trick in 3½ minutes;
+- train a model for your own robot, in your own language, in under a minute.
+
+Six lessons, and after each one you own a finished thing and can stop with a clear conscience.
 
 No cloud, no server, no laptop in the loop once it is flashed. Every number below was measured. Where something
 was not, it says so.
