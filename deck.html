@@ -34,13 +34,13 @@ code{font-size:.9em}
 <section class="s"><h2>The chip</h2>
 <p class="big">ESP32-S3. About <b>$10</b>.</p>
 <table><tr><td>SRAM</td><td><b>512 KB</b></td><td class="dim">fast, tiny</td></tr><tr><td>PSRAM</td><td>8 MB</td><td class="dim">medium</td></tr><tr><td>flash</td><td>16 MB</td><td class="dim">huge, slow</td></tr></table>
-<p class="big dim">Half a megabyte to think in.</p>
+<p class="big dim">Half a megabyte to think in. Less than one photo of your cat.</p>
 <p class="src">slvDev/esp32-ai README · <a href="https://github.com/slvDev/esp32-ai">github.com</a></p></section>
 
 <section class="s"><h2>Before: TinyML</h2>
 <p class="big">The chip <b>listens for one word</b>, or spots a person.</p>
-<p class="big">It classifies. <b>It does not write.</b></p>
-<p class="big dim">TensorFlow Lite Micro on the ESP32, 2020: person detection, micro speech.</p>
+<p class="big">It classifies. <b>It does not write.</b> "Hey." "Heard you." End of conversation.</p>
+<p class="big dim">TensorFlow Lite Micro on the ESP32, 2020.</p>
 <p class="src">TensorFlow blog, Aug 2020 · <a href="https://blog.tensorflow.org/2020/08/announcing-tensorflow-lite-micro-esp32.html">blog.tensorflow.org</a></p></section>
 
 <section class="s"><h2>Then: it writes</h2>
@@ -50,24 +50,24 @@ code{font-size:.9em}
 <tr><td>2026 · EmbedLlama, STM32H7</td><td>260 K</td><td>87 tok/s</td></tr>
 <tr><td>2026 · slvDev, ESP32-S3</td><td><b>28.9 M</b></td><td class="t">9.88 tok/s</td></tr>
 </table>
-<p class="big">Tiny stories, word by word, <b>no cloud</b>. About thirty such projects by now, nearly all hobbyists.</p>
-<p class="big dim">Almost every number is the author's own. Re-measured by someone else: two projects.</p>
+<p class="big">Mostly bedtime stories, word by word, <b>no cloud</b>. Some of them even make sense.</p>
+<p class="big dim">About thirty such projects by now, nearly all hobbyists.</p>
 <p class="src">the projects' GitHub READMEs; re-measurements by jake-g and manjunathshiva · <a href="https://github.com/DaveBben/esp32-llm">github.com</a></p></section>
 
-<section class="s"><h2>slvDev's trick: the model stays in flash</h2>
+<section class="s"><h2>slvDev's trick: keep the brain in a drawer</h2>
 <table>
 <tr><td>flash</td><td>a 25 M lookup table, <b>87 %</b> of the model</td><td class="dim"><b>~450 bytes</b> read a token</td></tr>
 <tr><td>PSRAM</td><td>the core that actually multiplies: <b>556 K</b></td><td class="dim">once a token</td></tr>
 <tr><td>SRAM</td><td>activations</td><td class="dim">many times a token</td></tr>
 </table>
-<p class="big">Per-Layer Embeddings, from Google's Gemma 3n. July 2026, Hacker News front page.</p>
+<p class="big">Most of the model sleeps in flash. <b>Each word wakes up ~450 bytes of it.</b> (Per-Layer Embeddings, from Gemma 3n.)</p>
 <p class="big dim">Same chip, bonus: 48,311 neurons of a real fruit fly brain, escaping a spider.</p>
 <p class="src">slvDev/esp32-ai README and model card · <a href="https://huggingface.co/slvDev/esp32-ai-tinystories">huggingface.co</a></p></section>
 
 <section class="s"><h2>The wall is bandwidth, not compute</h2>
 <table><tr><td>SRAM</td><td class="t">3,800 MB/s</td></tr><tr><td>PSRAM</td><td>89 MB/s</td></tr><tr><td>flash</td><td>32 MB/s</td></tr></table>
-<p class="big">Measured on an ESP32-S3. A model is as fast as <b>the memory it has to read</b>.</p>
-<p class="big dim">Read every weight of a dense 30.7 M model each token: 0.95 tok/s.</p>
+<p class="big">The chip thinks fast. <b>Reading is the slow part.</b> Relatable.</p>
+<p class="big dim">Measured on an ESP32-S3: a model is as fast as the memory it has to read.</p>
 <p class="src">Oído, arXiv 2610.13447 (preprint); JARACH-209/esp32-30.7M · <a href="https://arxiv.org/html/2610.13447">arxiv.org</a></p></section>
 
 <section class="s"><h2>And the chip makers?</h2>
@@ -77,7 +77,7 @@ code{font-size:.9em}
 <p class="big dim">The hobbyists got there first.</p>
 <p class="src">Espressif ESP-Techpedia; Arm Newsroom, Nov 2024; arXiv 2611.28935 (preprint) · <a href="https://newsroom.arm.com/blog/small-language-model-generative-ai-edge">newsroom.arm.com</a></p></section>
 
-<section class="s"><h2>What they actually write</h2>
+<section class="s"><h2>What they actually write (yes, really)</h2>
 <table class="sm">
 <tr><td>stories</td><td>"Once upon a time, there was a little hanger. The hanger was sad…"</td><td class="dim">chip</td></tr>
 <tr><td>stories, 260 K</td><td>"He put the bug on the bug and started to bug."</td><td class="dim">chip</td></tr>
@@ -86,7 +86,7 @@ code{font-size:.9em}
 <tr><td>sentence → pin</td><td>blink pin 4 every 5 seconds 3 times → <b>blinking 1 pin every 5000ms, 3 times</b></td><td class="dim">chip</td></tr>
 <tr><td>sentence → robot</td><td>LEDライトの色を青にして → <b>LED を青にする</b></td><td class="dim">chip</td></tr>
 </table>
-<p class="big">Stories: a demo. Chat: one fact right, the next wrong. <b>Narrow tasks: actually useful.</b></p>
+<p class="big">Stories: cute. Chat: confidently wrong. <b>Narrow jobs: actually useful.</b></p>
 <p class="src">JARACH-209, jake-g, ViezeVingertjes, slvDev Barista, esp32-gpio-llm, ayousanz · GitHub and Hugging Face · <a href="https://huggingface.co/slvDev/esp32-ai-barista">huggingface.co</a></p></section>
 
 <section class="s"><h2>What's different here</h2>
@@ -99,14 +99,14 @@ code{font-size:.9em}
 </table>
 <p class="big dim">Not first: sentence → pin (esp32-gpio-llm, llmOS) and sentence → robot action (ayousanz) came earlier. Not the biggest either.</p></section>
 
-<section class="s"><h2>What grew from it</h2>
+<section class="s"><h2>Then it got a body</h2>
 <div class="row" style="align-items:flex-start;gap:2.5%">
 <div style="flex:1"><img class="ph" src="assets/photos/house.jpg" alt=""><p class="cap"><b>it writes programs</b>, the chip checks them</p></div>
 <div style="flex:1"><img class="ph" src="assets/photos/maxwell.png" alt=""><p class="cap"><b>the room</b> sets its temperature</p></div>
 <div style="flex:1"><img class="ph" src="assets/photos/attention.jpg" alt=""><p class="cap"><b>attention</b> on 64 LEDs</p></div>
 <div style="flex:1"><img class="ph" src="assets/photos/franta.jpg" alt="" style="aspect-ratio:4/3;object-fit:cover"><p class="cap"><b>Franta</b>, a car with a dial into its head</p></div>
 </div>
-<p class="big">A story-teller can't be checked. <b>A program can.</b></p>
+<p class="big">A story can't be checked. <b>A program can:</b> the house is drawn, or it isn't.</p>
 <p class="src">moudrkat, 2026 · <a href="https://github.com/moudrkat">github.com</a></p></section>
 
 <section class="s"><div class="who"><img class="ms" src="assets/chip3po.svg" alt=""><h2>This playground: not how big. What happens inside.</h2></div>
@@ -120,7 +120,7 @@ code{font-size:.9em}
 </table></section>
 
 <section class="s"><div class="row"><img class="m" src="assets/kytka.svg" alt="">
-<div><h1>Your turn</h1><p class="big"><a href="https://moudrkat.github.io/ai-in-your-hand/" style="color:inherit">moudrkat.github.io/ai-in-your-hand</a></p><p class="big dim">Start in Colab: free GPU, about five minutes, no board.</p></div></div></section>
+<div><h1>Your turn</h1><p class="big"><b>Add your robot to our crew.</b> Ducks welcome. 🦆</p><p class="big"><a href="https://moudrkat.github.io/ai-in-your-hand/" style="color:inherit">moudrkat.github.io/ai-in-your-hand</a></p><p class="big dim">Start in Colab: free GPU, about five minutes, no board.</p></div></div></section>
 
 <div class="hint">← → · swipe · ?print for PDF</div>
 <script>
