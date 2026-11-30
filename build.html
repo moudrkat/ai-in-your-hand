@@ -123,7 +123,8 @@ function link(){const name=document.getElementById("name").value.trim()||"Franta
 render();
 const pad=document.getElementById("pad"), stage=document.getElementById("stage"), ctx=pad.getContext("2d");
 let pen="#e2574c", down=false;
-function fit(){const r=stage.getBoundingClientRect();const img=ctx.getImageData(0,0,pad.width||1,pad.height||1);pad.width=r.width*2;pad.height=r.height*2;ctx.putImageData(img,0,0);}
+// Size the drawing canvas from the pad's own box (the stage border-box is 4px bigger: the border).
+function fit(){const r=pad.getBoundingClientRect();const img=ctx.getImageData(0,0,pad.width||1,pad.height||1);pad.width=Math.round(r.width*2);pad.height=Math.round(r.height*2);ctx.putImageData(img,0,0);}
 fit(); addEventListener("resize",fit);
 const pos=e=>{const r=pad.getBoundingClientRect();return [(e.clientX-r.left)*2,(e.clientY-r.top)*2];};
 pad.onpointerdown=e=>{down=true;const [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);pad.setPointerCapture(e.pointerId);};
@@ -132,7 +133,7 @@ pad.onpointerup=()=>down=false;
 document.getElementById("draw").onclick=e=>{pad.classList.toggle("on");e.target.classList.toggle("on");};
 document.querySelectorAll(".dot").forEach(b=>b.onclick=()=>{pen=b.dataset.c;if(!pad.classList.contains("on"))document.getElementById("draw").click();});
 document.getElementById("wipe").onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
-document.getElementById("save").onclick=()=>{const svg=document.getElementById("svg"), r=stage.getBoundingClientRect(), sr=svg.getBoundingClientRect();
+document.getElementById("save").onclick=()=>{const svg=document.getElementById("svg"), r=pad.getBoundingClientRect(), sr=svg.getBoundingClientRect();
   const out=document.createElement("canvas");out.width=pad.width;out.height=pad.height;const o=out.getContext("2d");o.fillStyle="#fff";o.fillRect(0,0,out.width,out.height);
   const cl=svg.cloneNode(true);cl.setAttribute("width",Math.round(sr.width*2));cl.setAttribute("height",Math.round(sr.height*2));const xml=new XMLSerializer().serializeToString(cl);
   const img=new Image();img.onload=()=>{o.drawImage(img,(sr.left-r.left)*2,(sr.top-r.top)*2,sr.width*2,sr.height*2);o.drawImage(pad,0,0);
