@@ -80,16 +80,6 @@ welcome. [How to join in](CONTRIBUTING.md).
 
 **Add your robot to our crew. Let's have fun with robots.** So far: **Franta** (a car, Czech and English) · **kytka** (a Czech plant) · *yours next*.
 
-## For teachers
-
-- **Lessons 5–6** need a browser and a Google account per student (Colab). One 45-minute lesson; free GPUs may run
-  out for a whole class, and lesson 6 also runs without one.
-- **Lesson 1** needs no build: flash the boards before class with the three commands in lesson 1, and test the USB
-  cables (charging-only ones look the same). One lesson.
-- **Lessons 2 and 3:** one lesson each; lesson 3 has three solder joints. **Lesson 4** is a club project, not a lesson.
-- **Windows:** the `.sh` scripts want WSL or Git Bash; on locked school PCs, let one laptop do the flashing.
-- A plan that fits: 1 · Colab (5–6) → 2 · first board (1) → 3 · temperature (2) → 4 · attention (3) → 5–6 · Franta as a club.
-
 ## Six words, plainly
 
 - **token**: a piece of text the model works with; `draw a house` is about four of them.
