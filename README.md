@@ -45,6 +45,17 @@ Assumes you can plug in a USB cable and run three commands. Soldering first appe
 **Have a coding agent?** Clone this repo, open it in Claude Code, Codex or Cursor and say *"walk me through lesson 1"*.
 `AGENTS.md` tells it what to run, what to wire, what not to touch, and how to find the parts in your country.
 
+## How it started
+
+In July 2026 [slvDev](https://github.com/slvDev/esp32-ai) published a 28.9M-parameter language model running on an
+ESP32-S3. I took it further: a model that writes programs the chip runs, then one that drives pins, a thermometer,
+LEDs and a car. Others are exploring nearby too, for example
+[esp32-gpio-llm](https://github.com/manjunathshiva/esp32-gpio-llm) and [llmOS](https://huggingface.co/DibaAi/llmOS)
+(a sentence becomes a pin command or an automation rule), [Barista](https://huggingface.co/slvDev/esp32-ai-barista)
+(answers about coffee) and
+[JapaneseTinyAgentLM](https://huggingface.co/ayousanz/JapaneseTinyAgentLM-Action-3M) (Japanese sentences become robot
+actions). This course is about seeing what such a small model does, inside and out, and making one of your own.
+
 ## Join in
 
 What small models can do on a chip caught me, so I keep trying different things with them. Together we can come up
