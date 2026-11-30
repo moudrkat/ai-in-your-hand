@@ -12,6 +12,10 @@ They write a tiny language, so you see at once whether it worked. Nothing to ins
 and costs about $10. Every step was run and ends with something that works. Stuck? Your coding agent
 knows this playground (`AGENTS.md`).
 
+**Join the crew:** 👋 [say hi](https://github.com/moudrkat/ai-in-your-hand/discussions/1) (one comment, even just
+"I want a duck") · 🤖 [add your robot](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)
+(5 minutes, then press share) · 💡 [got an idea?](https://github.com/moudrkat/ai-in-your-hand/discussions/categories/ideas) (no code needed)
+
 ## Start here, today, no board
 
 1. **[Open the free notebook in your browser (Google Colab)](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)** and press **Run all**. Free, in your browser, about 5 minutes.
