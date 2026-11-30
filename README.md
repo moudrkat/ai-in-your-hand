@@ -43,7 +43,7 @@ knows this playground (`AGENTS.md`).
 
 Six lessons, and after each one you own a finished thing and can stop with a clear conscience.
 
-**Honest note:** The models aren't perfect yet: they don't generalise perfectly, and sometimes they guess wrong. That is exactly where you come in. It's a hobby project, and every robot and every better trick helps.
+These models are tiny and still a bit silly: sometimes they guess wrong, and they don't always get what you meant. Want to make them smarter? Jump in. It's a hobby project, and every new robot and every better trick makes the crew better.
 
 | | lesson | you learn | repo | buy for it | takes |
 |---|---|---|---|---|---|
