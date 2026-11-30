@@ -1,8 +1,8 @@
 # AI in your hand
 
-<img src="assets/cipek.svg" alt="čipek" height="80" align="left">
+<img src="assets/chip3po.svg" alt="Chip-3PO" height="80" align="left">
 
-**Hi, I'm čipek.** Three million numbers, and I fit in your palm. Every lesson is quick, and after each one you keep
+**Hi, I'm Chip-3PO.** Fluent in three million parameters, and in any language you train me in. I fit in your palm. Every lesson is quick, and after each one you keep
 what you made. In a hurry? **[Train a model in Colab](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)**:
 no board, free GPU, about five minutes for both. · [The playground as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
@@ -120,7 +120,7 @@ checked without hardware. Lesson 1 also has a ready board image on Hugging Face,
 
 ## 1 · The chip writes a program
 
-<img src="assets/cipek.svg" alt="" height="44" align="left"> **čipek:** *"I speak one language, and it is tiny.
+<img src="assets/chip3po.svg" alt="" height="44" align="left"> **Chip-3PO:** *"I speak one language, and it is tiny.
 That's the whole trick."*
 <br clear="left">
 
@@ -187,7 +187,7 @@ run at temperature 0.
 
 ## 3 · Pins out: attention in your hand
 
-<img src="assets/attention.svg" alt="" height="44" align="left"> **čipek:** *"Look where I look. Half of the
+<img src="assets/attention.svg" alt="" height="44" align="left"> **Chip-3PO:** *"Look where I look. Half of the
 square stays dark: I can't see the future either."*
 <br clear="left">
 
