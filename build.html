@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What should I add to Franta?</title><link rel="icon" href="assets/chip3po.svg">
+<meta property="og:title" content="What should I add to Franta?"><meta property="og:description" content="Build a robot by clicking parts on, tell it what to do, send it in. No code.">
+<meta property="og:image" content="https://moudrkat.github.io/ai-in-your-hand/assets/og.jpg">
+<style>
+:root{--ink:#1e2c5c;--dim:#6a665c;--teal:#039080;--line:#c9c3b2;--bg:#faf7ef}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:20px 16px 40px;max-width:980px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,40px);margin:.2em 0}p.sub{color:var(--dim);margin:0 0 16px}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.part{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font-size:15px;user-select:none}
+.part.on{border-color:var(--teal);background:#e9f7f4}.part b{font-size:17px}.part small{display:block;color:var(--dim)}
+.stage{background:#fff;border:2px solid var(--line);border-radius:18px;position:relative}
+svg{width:100%;height:auto;display:block}
+label{display:block;font-weight:700;margin:14px 0 4px}input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.does{margin-top:8px}.does div{display:flex;gap:8px;align-items:center;margin:6px 0}.does span{white-space:nowrap;font-size:14px;color:var(--dim);min-width:92px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:13px 18px;font:700 17px system-ui;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.say{position:absolute;left:12px;right:12px;top:10px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:16px}
+a{color:#1450af}
+</style></head><body>
+<p><a href="./">← AI in your hand</a></p>
+<h1>What should I add to Franta?</h1>
+<p class="sub">Click parts on. Tell it what each one should do. Send it in. No code, no board. The best ideas get built, and the model gets trained to use them.</p>
+<div class="wrap">
+<div>
+<div class="parts" id="parts"></div>
+<label for="weird">Something weird? (a duck, a spoon, a fan…)</label>
+<input id="weird" placeholder="a rubber duck">
+<label for="name">Its name</label>
+<input id="name" placeholder="Franta">
+<div class="does" id="does"></div>
+<div class="btns">
+<a class="btn" id="send" href="#" target="_blank">💡 Suggest it for Franta</a>
+<a class="btn alt" href="https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb" target="_blank">🤖 Build it yourself</a>
+</div>
+<p class="sub" style="margin-top:10px">Sending opens a GitHub discussion with your robot already written in. You need a (free) GitHub account to post it.</p>
+</div>
+<div class="stage"><div class="say" id="say">Hi. I'm Chip-3PO. Add something to me.</div><svg id="svg" viewBox="-20 -170 1000 880"></svg></div>
+</div>
+<script>
+const N="#1e2c5c",C="#f7f4ec";
+const PARTS=[
+ {id:"wheels",name:"Wheels",hint:"it drives",say:"Wheels! I drive. Mostly into walls.",ex:"drive to the door"},
+ {id:"arm",name:"An arm",hint:"a servo, it waves",say:"An arm! I wave. At everyone.",ex:"wave at the cat"},
+ {id:"buzzer",name:"A buzzer",hint:"it sings, badly",say:"A buzzer! I sing. Badly.",ex:"sing happy birthday"},
+ {id:"leds",name:"64 LEDs",hint:"a face, or attention",say:"64 LEDs! My eyes.",ex:"make a sad face"},
+ {id:"therm",name:"A thermometer",hint:"it feels warm or cold",say:"A thermometer! Warm me up and I babble.",ex:"tell me if it's cold"},
+ {id:"sonar",name:"A rangefinder",hint:"it sees how far",say:"A rangefinder! I see walls. Sometimes.",ex:"stop before the wall"},
+ {id:"duck",name:"A duck",hint:"tape it on",say:"A duck? Sure. Teach me what it does.",ex:"quack when someone comes"},
+];
+const on=new Set(), does={};
+const box=document.getElementById("parts");
+PARTS.forEach(p=>{const d=document.createElement("div");d.className="part";d.innerHTML=`<b>${p.name}</b><small>${p.hint}</small>`;
+  d.onclick=()=>{on.has(p.id)?on.delete(p.id):on.add(p.id);d.classList.toggle("on");document.getElementById("say").textContent=on.has(p.id)?p.say:"Hi. I'm Chip-3PO. Add something to me.";render();};box.append(d);});
+["weird","name"].forEach(id=>document.getElementById(id).oninput=render);
+function chip(){let g=`<g stroke="${N}" stroke-linecap="round" stroke-linejoin="round" transform="translate(240,160)">`;
+  g+=`<line x1="250" y1="70" x2="250" y2="22" stroke-width="18"/><circle cx="250" cy="18" r="14" fill="${N}" stroke="none"/>`;
+  for(const py of [125,165,205,245]) g+=`<line x1="14" y1="${py}" x2="80" y2="${py}" stroke-width="22"/><line x1="420" y1="${py}" x2="486" y2="${py}" stroke-width="22"/>`;
+  g+=`<rect x="80" y="70" width="340" height="240" rx="52" fill="${C}" stroke-width="28"/><rect x="140" y="282" width="46" height="28" fill="${C}" stroke-width="12"/><rect x="314" y="282" width="46" height="28" fill="${C}" stroke-width="12"/>`;
+  if(on.has("leds")){g+=`<rect x="134" y="76" width="232" height="232" rx="14" fill="${N}" stroke="none"/>`;const eyes=new Set(["2,2","2,5","3,2","3,5","5,1","6,2","6,3","6,4","6,5","5,6"]);
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++)g+=`<rect x="${142+c*27.5}" y="${84+r*27.5}" width="25" height="25" rx="5" fill="${eyes.has(r+","+c)?"#7fe3ff":"#2e3d6e"}" stroke="none"/>`;}
+  else g+=`<circle cx="195" cy="160" r="17" fill="${N}" stroke="none"/><circle cx="305" cy="160" r="17" fill="${N}" stroke="none"/><path d="M180 222 Q250 268 320 222" fill="none" stroke-width="22"/>`;
+  return g+`</g>`;}
+function render(){let s="";const X=240,Y=160;
+  if(on.has("wheels")){s+=`<g stroke="${N}" stroke-width="22"><rect x="${X+30}" y="${Y+318}" width="440" height="56" rx="20" fill="#f2c14e"/><circle cx="${X+120}" cy="${Y+392}" r="40" fill="${N}"/><circle cx="${X+380}" cy="${Y+392}" r="40" fill="${N}"/></g>`;}
+  s+=chip();
+  if(on.has("arm"))s+=`<g transform="translate(${X+530},${Y+190}) rotate(40)"><rect x="-14" y="-160" width="28" height="160" rx="14" fill="${C}" stroke="${N}" stroke-width="12"/><circle cx="0" cy="-170" r="26" fill="${C}" stroke="${N}" stroke-width="12"/></g><rect x="${X+500}" y="${Y+160}" width="60" height="60" rx="10" fill="#2f63c4" stroke="${N}" stroke-width="10"/>`;
+  if(on.has("buzzer"))s+=`<circle cx="${X+150}" cy="${Y+40}" r="36" fill="${N}"/><circle cx="${X+150}" cy="${Y+40}" r="10" fill="${C}"/><text x="${X+90}" y="${Y-20}" font-size="70" fill="#e2574c">♪</text>`;
+  if(on.has("therm"))s+=`<rect x="${X+600}" y="${Y+260}" width="54" height="260" rx="27" fill="${C}" stroke="${N}" stroke-width="12"/><circle cx="${X+627}" cy="${Y+550}" r="46" fill="#e2574c" stroke="${N}" stroke-width="12"/><rect x="${X+616}" y="${Y+330}" width="22" height="200" fill="#e2574c"/>`;
+  if(on.has("sonar"))s+=`<g stroke="${N}" stroke-width="10"><rect x="${X-130}" y="${Y+150}" width="120" height="70" rx="12" fill="#2f63c4"/><circle cx="${X-100}" cy="${Y+185}" r="22" fill="${C}"/><circle cx="${X-40}" cy="${Y+185}" r="22" fill="${C}"/></g><path d="M${X-150} ${Y+150} q-40 35 0 70 M${X-180} ${Y+130} q-60 55 0 110" fill="none" stroke="#039080" stroke-width="8" stroke-linecap="round"/>`;
+  if(on.has("duck"))s+=`<text x="${X+190}" y="${Y-10}" font-size="120">🦆</text><rect x="${X+200}" y="${Y-28}" width="110" height="22" rx="4" fill="#e9d8a6" stroke="${N}" stroke-width="3" transform="rotate(-8 ${X+250} ${Y-18})"/>`;
+  const w=document.getElementById("weird").value.trim();
+  if(w)s+=`<g transform="translate(${X-120},${Y+420}) rotate(-10)"><rect x="-70" y="-60" width="140" height="120" rx="20" fill="${C}" stroke="${N}" stroke-width="8" stroke-dasharray="16 10"/><text x="0" y="22" font-size="64" text-anchor="middle" fill="${N}">?</text></g><text x="${X-120}" y="${Y+560}" font-size="44" text-anchor="middle" fill="#039080" font-weight="700">+ ${w.replace(/[<&]/g,"")}</text>`;
+  document.getElementById("svg").innerHTML=s;
+  const d=document.getElementById("does"); const ids=[...on]; if(w)ids.push("weird");
+  d.innerHTML=ids.length?'<label>What should it do?</label>':"";
+  ids.forEach(id=>{const p=PARTS.find(q=>q.id===id)||{name:w,ex:"do something surprising"};const row=document.createElement("div");
+    row.innerHTML=`<span>${(p.name||"").replace(/[<&]/g,"")}</span><input data-id="${id}" placeholder='when I say "${p.ex}"…'>`;
+    const inp=row.querySelector("input");inp.value=does[id]||"";inp.oninput=e=>{does[id]=e.target.value;link();};d.append(row);});
+  link();}
+function link(){const name=document.getElementById("name").value.trim()||"Franta", w=document.getElementById("weird").value.trim();
+  const lines=[...on].map(id=>{const p=PARTS.find(q=>q.id===id);return `- **${p.name}**: ${does[id]||"(your idea)"}`;});
+  if(w)lines.push(`- **${w}**: ${does.weird||"(your idea)"}`);
+  const body=`I built this in [What should I add to Franta?](https://moudrkat.github.io/ai-in-your-hand/build.html):\n\n**${name}**\n\n${lines.join("\n")||"- (nothing yet)"}\n`;
+  document.getElementById("send").href="https://github.com/moudrkat/ai-in-your-hand/discussions/new?category=ideas&title="+encodeURIComponent(`Add to Franta: ${[...on].map(id=>PARTS.find(q=>q.id===id).name.toLowerCase()).concat(w?[w]:[]).join(", ")||"an idea"}`)+"&body="+encodeURIComponent(body);}
+render();
+</script></body></html>

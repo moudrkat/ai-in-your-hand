@@ -14,7 +14,7 @@ knows this playground (`AGENTS.md`).
 
 **Join the crew:** 👋 [say hi](https://github.com/moudrkat/ai-in-your-hand/discussions/1) (one comment, even just
 "I want a duck") · 🤖 [add your robot](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)
-(5 minutes, then press share) · 💡 [got an idea?](https://github.com/moudrkat/ai-in-your-hand/discussions/categories/ideas) (no code needed)
+(5 minutes, then press share) · 🛠 [what should I add to Franta?](https://moudrkat.github.io/ai-in-your-hand/build.html) (click parts on, no code)
 
 ## Start here, today, no board
 
