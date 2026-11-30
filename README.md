@@ -282,7 +282,9 @@ On the board the plant uses Franta's parts and pins: the SHT40 (it asks `humidit
 on pin 39, the screen. Pins live in `firmware/robot/car_io.h`; GUIDE's cheat sheet lists them all.
 `MODEL=0` brings Franta back.
 
-**Try:** give a trick one wording only. How many does it need before it guesses?
+**Try:** give a trick one wording only. How many does it need before it guesses? Then name it: a trick for
+*"what's your name?"* that writes the name on its screen. Chip-3PO writes programs in lesson 1, Franta drives the car,
+yours is called whatever you teach it.
 
 **You can say:** the model has no idea it is a plant. It knows the sentences it was shown, and everything else is a
 guess. "I can't" is a guess you taught it.
