@@ -7,7 +7,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:20px 16px 40px;max-width:980px;margin:0 auto}
 h1{font-size:clamp(26px,5vw,40px);margin:.2em 0}p.sub{color:var(--dim);margin:0 0 16px}
 .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.wrap{grid-template-columns:1fr}}
-.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:430px;overflow:auto;padding-right:4px}
 .part{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font-size:15px;user-select:none}
 .part.on{border-color:var(--teal);background:#e9f7f4}.part b{font-size:17px}.part small{display:block;color:var(--dim)}
 .stage{background:#fff;border:2px solid var(--line);border-radius:18px;position:relative}
@@ -39,7 +39,7 @@ a{color:#1450af}
 </div>
 <p class="sub" style="margin-top:10px">GitHub opens a post with your robot already written in (needs a free account). The comments are easier.</p>
 </div>
-<div><div class="stage" id="stage"><div class="say" id="say">Hi. I'm Chip-3PO. Add something to me.</div><svg id="svg" viewBox="-20 -170 1000 880"></svg><canvas id="pad"></canvas></div>
+<div><div class="stage" id="stage"><div class="say" id="say">Hi. I'm Chip-3PO. Add something to me.</div><svg id="svg" viewBox="-30 -170 1000 1100"></svg><canvas id="pad"></canvas></div>
 <div class="tools"><button id="draw">✏️ Draw on it</button><button class="dot" data-c="#1e2c5c" style="background:#1e2c5c"></button><button class="dot" data-c="#e2574c" style="background:#e2574c"></button><button class="dot" data-c="#039080" style="background:#039080"></button><button class="dot" data-c="#f2c14e" style="background:#f2c14e"></button><button id="wipe">Clear drawing</button><button id="save" style="background:#039080;color:#fff;border-color:#039080">💾 Save picture</button></div>
 <p class="sub" style="margin-top:8px">Then post the picture in the comments. That's it.</p></div>
 </div>
@@ -52,7 +52,20 @@ const PARTS=[
  {id:"leds",name:"64 LEDs",hint:"a face, or attention",say:"64 LEDs! My eyes.",ex:"make a sad face"},
  {id:"therm",name:"A thermometer",hint:"it feels warm or cold",say:"A thermometer! Warm me up and I babble.",ex:"tell me if it's cold"},
  {id:"sonar",name:"A rangefinder",hint:"it sees how far",say:"A rangefinder! I see walls. Sometimes.",ex:"stop before the wall"},
- {id:"duck",name:"A duck",hint:"tape it on",say:"A duck? Sure. Teach me what it does.",ex:"quack when someone comes"},
+ {id:"duck",name:"A duck",hint:"tape it on",say:"A duck? Sure. Teach me what it does.",ex:"quack when someone walks in"},
+ {id:"mic",name:"A microphone",hint:"it hears claps",icon:"🎤",say:"A microphone! I hear you. Clap.",ex:"dance when I clap twice"},
+ {id:"pir",name:"A motion sensor (PIR)",hint:"it notices people",icon:"👀",say:"A motion sensor! I see you sneaking.",ex:"say hi to anyone who walks in"},
+ {id:"light",name:"A light sensor",hint:"day or night",icon:"🌙",say:"A light sensor! Is it bedtime?",ex:"go to sleep when the lights go off"},
+ {id:"imu",name:"A tilt sensor (IMU)",hint:"it knows when it's picked up",icon:"🙃",say:"A tilt sensor! Put me down!",ex:"complain when picked up"},
+ {id:"line",name:"A line sensor",hint:"it follows tape",icon:"➰",say:"A line sensor! I follow the tape.",ex:"follow the black tape to the kitchen"},
+ {id:"button",name:"A button",hint:"press it",icon:"🔴",say:"A button! Please don't press it.",ex:"tell a joke when pressed"},
+ {id:"knob",name:"A knob",hint:"a dial into its mood",icon:"🎛️",say:"A knob! Turn it and I get grumpy.",ex:"the more you turn it, the angrier it drives"},
+ {id:"relay",name:"A relay",hint:"switches a lamp on and off",icon:"💡",say:"A relay! I control the lamp now.",ex:"turn the lamp on when it gets dark"},
+ {id:"fan",name:"A little fan",hint:"cools things down",icon:"🌀",say:"A fan! I blow on your coffee.",ex:"cool my tea down"},
+ {id:"vibe",name:"A vibration motor",hint:"it buzzes, it shivers",icon:"📳",say:"A vibration motor! Brr.",ex:"shiver when it's cold"},
+ {id:"strip",name:"An LED strip",hint:"party lights",icon:"🌈",say:"An LED strip! Party mode.",ex:"party lights when music plays"},
+ {id:"claw",name:"A claw",hint:"a servo that grabs",icon:"🦀",say:"A claw! I grab socks.",ex:"pick up the sock"},
+ {id:"cam",name:"A camera",hint:"the ESP32-S3 can take one",icon:"📷",say:"A camera! Smile.",ex:"take a photo when someone smiles"},
 ];
 const on=new Set(), does={};
 const box=document.getElementById("parts");
@@ -75,13 +88,15 @@ function render(){let s="";const X=240,Y=160;
   if(on.has("therm"))s+=`<rect x="${X+600}" y="${Y+260}" width="54" height="260" rx="27" fill="${C}" stroke="${N}" stroke-width="12"/><circle cx="${X+627}" cy="${Y+550}" r="46" fill="#e2574c" stroke="${N}" stroke-width="12"/><rect x="${X+616}" y="${Y+330}" width="22" height="200" fill="#e2574c"/>`;
   if(on.has("sonar"))s+=`<g stroke="${N}" stroke-width="10"><rect x="${X-130}" y="${Y+150}" width="120" height="70" rx="12" fill="#2f63c4"/><circle cx="${X-100}" cy="${Y+185}" r="22" fill="${C}"/><circle cx="${X-40}" cy="${Y+185}" r="22" fill="${C}"/></g><path d="M${X-150} ${Y+150} q-40 35 0 70 M${X-180} ${Y+130} q-60 55 0 110" fill="none" stroke="#039080" stroke-width="8" stroke-linecap="round"/>`;
   if(on.has("duck"))s+=`<text x="${X+190}" y="${Y-10}" font-size="120">🦆</text><rect x="${X+200}" y="${Y-28}" width="110" height="22" rx="4" fill="#e9d8a6" stroke="${N}" stroke-width="3" transform="rotate(-8 ${X+250} ${Y-18})"/>`;
-  const w=document.getElementById("weird").value.trim();
-  if(w)s+=`<g transform="translate(${X-120},${Y+420}) rotate(-10)"><rect x="-70" y="-60" width="140" height="120" rx="20" fill="${C}" stroke="${N}" stroke-width="8" stroke-dasharray="16 10"/><text x="0" y="22" font-size="64" text-anchor="middle" fill="${N}">?</text></g><text x="${X-120}" y="${Y+560}" font-size="44" text-anchor="middle" fill="#039080" font-weight="700">+ ${w.replace(/[<&]/g,"")}</text>`;
+  const extra=PARTS.filter(p=>p.icon&&on.has(p.id)).map(p=>p.icon); const w=document.getElementById("weird").value.trim(); if(w) extra.push("?");
+  extra.forEach((ic,i)=>{const col=i%7,row=Math.floor(i/7); const bx=-10+col*140, by=Y+560+row*140;
+    s+=`<rect x="${bx}" y="${by}" width="120" height="120" rx="24" fill="#fff" stroke="${N}" stroke-width="8" ${ic==="?"?'stroke-dasharray="16 10"':''}/><text x="${bx+60}" y="${by+82}" font-size="${ic==="?"?70:64}" text-anchor="middle" fill="${N}">${ic}</text>`;});
+  if(w) s+=`<text x="480" y="${Y+560+Math.ceil(extra.length/7)*140+50}" font-size="44" text-anchor="middle" fill="#039080" font-weight="700">+ ${w.replace(/[<&]/g,"")}</text>`;
   document.getElementById("svg").innerHTML=s;
   const d=document.getElementById("does"); const ids=[...on]; if(w)ids.push("weird");
-  d.innerHTML=ids.length?'<label>What should it do?</label>':"";
+  d.innerHTML=ids.length?'<label>What should it do? In your own words.</label>':"";
   ids.forEach(id=>{const p=PARTS.find(q=>q.id===id)||{name:w,ex:"do something surprising"};const row=document.createElement("div");
-    row.innerHTML=`<span>${(p.name||"").replace(/[<&]/g,"")}</span><input data-id="${id}" placeholder='when I say "${p.ex}"…'>`;
+    row.innerHTML=`<span>${(p.name||"").replace(/[<&]/g,"")}</span><input data-id="${id}" placeholder="e.g. ${p.ex}">`;
     const inp=row.querySelector("input");inp.value=does[id]||"";inp.oninput=e=>{does[id]=e.target.value;link();};d.append(row);});
   link();}
 function link(){const name=document.getElementById("name").value.trim()||"Franta", w=document.getElementById("weird").value.trim();
