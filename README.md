@@ -7,6 +7,11 @@ what you made. In a hurry? **[Train a model in Colab](https://colab.research.goo
 no board, free GPU, about five minutes for both. · [The playground as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
 
+**You can do this, and here is why:** the models are tiny, so one trains in under a minute in a free browser tab.
+They write a tiny language, so you see at once whether it worked. Nothing to install to start; the board comes later
+and costs about $10. Every step was run and measured, and ends with something that works. Stuck? Your coding agent
+knows this playground (`AGENTS.md`).
+
 ## Start here, today, no board
 
 1. **[Open the Colab notebook](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)** and press **Run all**. Free, in your browser, about 5 minutes.
@@ -26,11 +31,6 @@ no board, free GPU, about five minutes for both. · [The playground as a page](h
 | *do what i asked you last time again* | Franta: **I forget everything** |
 | *do a little dance*, `angry` at 0.6 | Franta: **no!** (measured on a computer) |
 | *umyj nádobí* | a Czech plant: **to neumim** (computer) |
-
-**You can do this, and here is why:** the models are tiny, so one trains in under a minute in a free browser tab.
-They write a tiny language, so you see at once whether it worked. Nothing to install to start; the board comes later
-and costs about $10. Every step was run and measured, and ends with something that works. Stuck? Your coding agent
-knows this playground (`AGENTS.md`).
 
 **Open source, all of it, free.** Code MIT, text CC BY; the models, the data rules and every measurement are in the repos. **You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
 
@@ -78,7 +78,7 @@ Show it in [Discussions](https://github.com/moudrkat/ai-in-your-hand/discussions
 [esp32-robot](https://github.com/moudrkat/esp32-robot), tell us where a lesson lost you. Small and unfinished is
 welcome. [How to join in](CONTRIBUTING.md).
 
-Robots so far: **Franta** (a car, Czech and English) · **kytka** (a Czech plant) · *yours goes here*.
+**Add your robot to our crew.** So far: **Franta** (a car, Czech and English) · **kytka** (a Czech plant) · *yours next*.
 
 ## Six words, plainly
 

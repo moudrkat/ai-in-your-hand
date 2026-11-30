@@ -16,13 +16,6 @@ p.more{color:#6a665c;font-size:15px;margin-top:22px;line-height:1.7}p.more a{col
 </style></head><body>
 <h1>AI in your hand</h1><p class="sub">A playground for small language models on a $10 chip · a six-step tutorial to start · open source, free · Kateřina Fajmanová</p>
 <div class="hi"><img src="assets/chip3po.svg" alt="Chip-3PO"><div class="bubble">Hi, I'm <b>Chip-3PO</b>. Fluent in three million parameters, and in any language you train me in. I fit in your palm. Every lesson is quick, and after each one you keep what you made.</div></div>
-<div class="start"><h2>Start here, today, no board</h2>
-<ol>
-<li><a href="https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb">Open the Colab notebook</a> and press <b>Run all</b>. <span class="t">Free, in your browser, about 5 minutes.</span></li>
-<li>You now have two models you trained: Franta with a new trick, and a robot of your own. <b>Ask them things</b> in the notebook and see what they write. <span class="t">Change the tricks, run again.</span></li>
-<li><b>Order the parts</b> for lesson 1: a board (<b>N16R8</b>), a small screen, a cable. <a href="https://github.com/moudrkat/ai-in-your-hand#shopping-list">Shopping list</a>, or ask your coding agent to find them in your country. <span class="t">The board is about $7–14.</span></li>
-<li>When the board arrives: <b>three commands</b> and it draws a house. <a href="https://github.com/moudrkat/ai-in-your-hand#1--the-chip-writes-a-program">Lesson 1</a>. <span class="t">Your own robot's model goes on next (lesson 6).</span></li>
-</ol></div>
 <h2 style="margin-top:6px">You can do this. Here is why</h2>
 <ul class="can">
 <li>The models are <b>tiny</b>: one trains in under a minute, in a free browser tab.</li>
@@ -31,6 +24,13 @@ p.more{color:#6a665c;font-size:15px;margin-top:22px;line-height:1.7}p.more a{col
 <li>Every step was <b>run and measured</b>, and ends with something that works.</li>
 <li>Stuck? Your <b>coding agent</b> knows this playground and walks you through it.</li>
 </ul>
+<div class="start"><h2>Start here, today, no board</h2>
+<ol>
+<li><a href="https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb">Open the Colab notebook</a> and press <b>Run all</b>. <span class="t">Free, in your browser, about 5 minutes.</span></li>
+<li>You now have two models you trained: Franta with a new trick, and a robot of your own. <b>Ask them things</b> in the notebook and see what they write. <span class="t">Change the tricks, run again.</span></li>
+<li><b>Order the parts</b> for lesson 1: a board (<b>N16R8</b>), a small screen, a cable. <a href="https://github.com/moudrkat/ai-in-your-hand#shopping-list">Shopping list</a>, or ask your coding agent to find them in your country. <span class="t">The board is about $7–14.</span></li>
+<li>When the board arrives: <b>three commands</b> and it draws a house. <a href="https://github.com/moudrkat/ai-in-your-hand#1--the-chip-writes-a-program">Lesson 1</a>. <span class="t">Your own robot's model goes on next (lesson 6).</span></li>
+</ol></div>
 <h2 style="margin-top:6px">What you will be able to do</h2>
 <p style="margin:0 0 6px">No lab, no cluster, no permission needed. A laptop, a $10 chip, a free Colab, and wanting to.</p>
 <ul class="can">
@@ -48,8 +48,8 @@ p.more{color:#6a665c;font-size:15px;margin-top:22px;line-height:1.7}p.more a{col
 <a class="card" href="https://github.com/moudrkat/ai-in-your-hand#readme"><b>The tutorial</b><span>six short steps to start · what to buy for each · every number measured</span></a>
 <a class="card" href="https://github.com/moudrkat/esp32-robot"><b>Franta, the car</b><span>build it in courses · it speaks Czech or English · teach it tricks</span></a>
 <p style="margin:14px 0 0;line-height:1.6"><b>Have a coding agent?</b> (Claude Code, Codex, Cursor…) Open the playground in it and say <i>"walk me through lesson 1"</i>. It knows what to run, what to wire, and where to buy the parts in your country.</p>
-<h2>Robots born here</h2>
-<p style="margin:0 0 8px;color:#6a665c">Every model tagged <code>ai-in-your-hand</code> on Hugging Face shows up here. The notebook's last cells do the tagging.</p>
+<h2>Our crew</h2>
+<p style="margin:0 0 8px"><b>Add your robot to our crew.</b> Train it in lesson 6, press share in the notebook, and it shows up here. <span style="color:#6a665c">(Every model tagged <code>ai-in-your-hand</code> on Hugging Face.)</span></p>
 <div class="crew" id="born">
 <figure data-name="franta"><img src="assets/franta.svg" alt="" style="height:70px">Franta<br>a car, Czech &amp; English</figure>
 <figure data-name="kytka"><img src="assets/kytka.svg" alt="" style="height:74px">kytka<br>a Czech plant</figure>
@@ -63,11 +63,11 @@ fetch("https://huggingface.co/api/models?filter=ai-in-your-hand&sort=lastModifie
     const a=document.createElement("a");a.href="https://huggingface.co/"+m.id;a.style.color="#1450af";a.textContent=name.replace(/-esp32$/,"");
     const img=document.createElement("img");const key=name.replace(/-esp32$/,"").toLowerCase();img.src="assets/"+(pics[key]||rot[i%rot.length])+".svg";img.alt="";img.style.height="60px";
     f.append(img,a,document.createElement("br"),"by "+who);if(m.id==="Unt1l1f1nd/franta-esp32")a.textContent="Franta";box.append(f);});
-  const add=document.createElement("figure");add.innerHTML='<div style="height:60px;width:80px;border:2px dashed #c9c3b2;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#c9c3b2;margin:0 auto 4px">?</div><a href="https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb" style="color:#1450af">yours, next</a>';box.append(add);
+  const add=document.createElement("figure");add.innerHTML='<div style="height:60px;width:80px;border:2px dashed #c9c3b2;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#c9c3b2;margin:0 auto 4px">?</div><a href="https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb" style="color:#1450af">add yours</a>';box.append(add);
 }).catch(()=>{});
 </script>
 <p style="line-height:1.6">What small models can do on a chip caught me, and together we can come up with much more. Bring your own idea: a plant, a cat feeder, a model in a language nobody tried. <a href="https://github.com/moudrkat/ai-in-your-hand/discussions" style="color:#1450af">Discussions</a> · <a href="https://github.com/moudrkat/ai-in-your-hand/blob/main/CONTRIBUTING.md" style="color:#1450af">how to join in</a></p>
-<h2>The crew</h2>
+<h2>Meet the lessons</h2>
 <div class="crew">
 <figure><img src="assets/chip3po.svg" alt="" style="height:60px">Chip-3PO · 3M<br>writes a program (1)</figure>
 <figure><img src="assets/maxwell.svg" alt="" style="height:60px">Maxwell<br>has a temperature (2)</figure>
