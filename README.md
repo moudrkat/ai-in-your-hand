@@ -78,7 +78,7 @@ Show it in [Discussions](https://github.com/moudrkat/ai-in-your-hand/discussions
 [esp32-robot](https://github.com/moudrkat/esp32-robot), tell us where a lesson lost you. Small and unfinished is
 welcome. [How to join in](CONTRIBUTING.md).
 
-**Add your robot to our crew.** So far: **Franta** (a car, Czech and English) · **kytka** (a Czech plant) · *yours next*.
+**Add your robot to our crew. Let's have fun with robots.** So far: **Franta** (a car, Czech and English) · **kytka** (a Czech plant) · *yours next*.
 
 ## Six words, plainly
 
