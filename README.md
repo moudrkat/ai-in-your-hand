@@ -61,14 +61,9 @@ Assumes you can plug in a USB cable and run three commands. Soldering first appe
 
 ## How it started
 
-In July 2026 [slvDev](https://github.com/slvDev/esp32-ai) published a 28.9M-parameter language model running on an
-ESP32-S3. I took it further: a model that writes programs the chip runs, then one that drives pins, a thermometer,
-LEDs and a car. Others are exploring nearby too, for example
-[esp32-gpio-llm](https://github.com/manjunathshiva/esp32-gpio-llm) and [llmOS](https://huggingface.co/DibaAi/llmOS)
-(a sentence becomes a pin command or an automation rule), [Barista](https://huggingface.co/slvDev/esp32-ai-barista)
-(answers about coffee) and
-[JapaneseTinyAgentLM](https://huggingface.co/ayousanz/JapaneseTinyAgentLM-Action-3M) (Japanese sentences become robot
-actions). This playground is about seeing what such a small model does, inside and out, and making one of your own.
+In July 2026 [slvDev](https://github.com/slvDev/esp32-ai) put a language model on an ESP32-S3 and shared it. I took
+it further: programs the chip runs, then pins, a thermometer, LEDs and a car. This playground is for seeing what such
+a small model does, and making one of your own.
 
 ## Join in
 
@@ -164,8 +159,6 @@ another screen: `scripts/deploy.sh oled` in esp32-ai. **No board:** `research/ol
 **Try:** say what it will draw before it does. Then ask for *a house twice*. The `?` you get is the model saying
 "not in my language", which is more than most software admits.
 
-**You can say:** a language model guesses the next token. A tiny one guesses a tiny language, and the chip checks it.
-
 ## 2 · Pins in: temperature
 
 <img src="assets/maxwell.svg" alt="" height="44" align="left"> **Maxwell:** *"I run hot. Literally: put a
@@ -192,9 +185,6 @@ invented the demon; it seemed rude not to invite it.
 
 The mathematics is exact, the thermometer is theatre: T is a number, and the chip moves it by 0.2 per degree.
 
-**You can say:** temperature sharpens or flattens what the model picks from, and that is why my measurements
-run at temperature 0.
-
 ## 3 · Pins out: attention in your hand
 
 <img src="assets/attention.svg" alt="" height="44" align="left"> **Chip-3PO:** *"Look where I look. Half of the
@@ -214,8 +204,6 @@ back, some at the start of the line. Most are boring. That is what heads are.
 
 Saved you half a day: these LEDs need exact timing while the model computes. SPI with DMA, one transfer per frame.
 My boss guessed "bits". It was timing.
-
-**You can say:** an attention head is a row of shares that add up to one. A model has many. You have held one.
 
 ## 4 · Wheels
 
@@ -244,9 +232,6 @@ potentiometer, so for now you type `@angry 1` like an animal.
 
 **Try:** *drive forward 2 seconds* at `@angry 0`, then `@angry 1`. Compare the programs, not the eyes.
 
-**You can say:** things that were never words can be added inside a model. A dial is a door the prompt can't talk
-its way through.
-
 ## 5 · Teach Franta a trick
 
 <img src="assets/franta.svg" alt="" height="56" align="left"> **Franta:** *"Show me fourteen times. I'll get the
@@ -261,8 +246,6 @@ robot and dance"*, which he never saw, and he dances.
 **Run:** the notebook, top to bottom; download; `MODEL=model-teach ./flash.sh`.
 
 **Try:** ask something next to your trick (*"robot time"*). Where does it stop being your trick?
-
-**You can say:** a model is not told what to do, it is shown.
 
 ## 6 · A robot of your own
 
@@ -295,18 +278,6 @@ on pin 39, the screen. Pins live in `firmware/robot/car_io.h`; GUIDE's cheat she
 **Try:** give a trick one wording only. How many does it need before it guesses? Then name it: a trick for
 *"what's your name?"* that writes the name on its screen. Chip-3PO writes programs in lesson 1, Franta drives the car,
 yours is called whatever you teach it.
-
-**You can say:** the model has no idea it is a plant. It knows the sentences it was shown, and everything else is a
-guess. "I can't" is a guess you taught it.
-
-## After six lessons
-
-- I know what a language model does, because I watched one with three million parameters do it.
-- I know what temperature and entropy are, because a thermometer set one and a screen showed the other.
-- I know what an attention head is, because I held one.
-- I know there is a stream inside a model that things other than words can enter, because a number I typed did.
-- I know what training is, because I showed a model fourteen sentences and it understood a fifteenth.
-- I know a model speaks the language of its data, because my plant speaks Czech and nobody told it to.
 
 ## Credits and licence
 
