@@ -65,7 +65,7 @@ p.more{color:#6a665c;font-size:15px;margin-top:22px;line-height:1.7}p.more a{col
 </div>
 <script>
 fetch("https://huggingface.co/api/models?filter=ai-in-your-hand&sort=lastModified&limit=60").then(r=>r.json()).then(ms=>{
-  const box=document.getElementById("born"), pics={franta:"franta",kytka:"kytka"}, rot=["chip","maxwell","attention"];
+  const box=document.getElementById("born"), pics={franta:"franta",kytka:"kytka",maxwell:"maxwell"}, rot=["chip","maxwell","attention"];
   const have=new Set(ms.map(m=>m.id.split("/")[1].replace(/-esp32$/,"").toLowerCase()));
   box.querySelectorAll("figure[data-name]").forEach(f=>{if(have.has(f.dataset.name))f.remove();});
   ms.forEach((m,i)=>{const [who,name]=m.id.split("/");const f=document.createElement("figure");
