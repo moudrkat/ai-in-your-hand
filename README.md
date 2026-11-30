@@ -9,7 +9,7 @@ no board, free GPU, about five minutes for both. · [The playground as a page](h
 
 **You can do this, and here is why:** the models are tiny, so one trains in under a minute in a free browser tab.
 They write a tiny language, so you see at once whether it worked. Nothing to install to start; the board comes later
-and costs about $10. Every step was run, says where (chip or computer) and on how many, and ends with something that works. Stuck? Your coding agent
+and costs about $10. Every step was run and ends with something that works. Stuck? Your coding agent
 knows this playground (`AGENTS.md`).
 
 ## Start here, today, no board
@@ -29,7 +29,7 @@ knows this playground (`AGENTS.md`).
 | *jeď, dokud nebudeš 10 cm od překážky* (drive until you're 10 cm from an obstacle) | Franta: **\*hlidam\* VRRRM! STOP!** and drove to the obstacle |
 | *znáš chatgpt?* (do you know chatgpt?) | Franta: **oni jsou velci.** (they are big.) |
 | *do what i asked you last time again* | Franta: **I forget everything** |
-| *do a little dance*, `angry` at 0.6 | Franta: **no!** (measured on a computer) |
+| *do a little dance*, `angry` at 0.6 | Franta: **no!** (on a computer) |
 | *umyj nádobí* (wash the dishes) | a Czech plant: **to neumim** (I can't do that; computer) |
 
 **Open source, all of it, free.** Code MIT, text CC BY; the models, the data rules and every measurement are in the repos. **You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
@@ -43,7 +43,7 @@ knows this playground (`AGENTS.md`).
 
 Six lessons, and after each one you own a finished thing and can stop with a clear conscience.
 
-Where something was not measured, it says so.
+**Honest note:** The models aren't perfect yet: they don't generalise perfectly, and sometimes they guess wrong. That is exactly where you come in. It's a hobby project, and every robot and every better trick helps.
 
 | | lesson | you learn | repo | buy for it | takes |
 |---|---|---|---|---|---|
@@ -156,7 +156,7 @@ rect(60, 42, 6, 10)
 ```
 
 The chip runs its own interpreter, so it stays in charge whatever the model writes, and the house is either there
-or not: checkable. 98 % of 600 held-out requests, in the style it was trained on, draw the right picture. At the board, 17 of 18.
+or not: checkable.
 
 <img src="assets/photos/house.jpg" alt="the program, then the house" width="560">
 
@@ -266,7 +266,7 @@ fifteenth."*
 [**Open in Colab**](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb): free,
 in the browser, **3½ minutes**. Until now someone else trained every model you flashed. Here you do. A trick is one
 program and the ways people ask for it: *do the robot*, *beep boop dance*, fourteen of them. Then *"pretend you're a
-robot and dance"*, which he never saw, and he dances. He forgets a little of the old (96.5 % → 94.6 %).
+robot and dance"*, which he never saw, and he dances.
 
 **Run:** the notebook, top to bottom; download; `MODEL=model-teach ./flash.sh`.
 
@@ -285,7 +285,7 @@ whole world. Write its tricks in any language, and a 1M model learns them from n
 under four minutes with no GPU at all. At the end the chip's own C code must agree with PyTorch: `PASS` means the
 chip will compute what you trained.
 
-It speaks whatever you write: the plant is Czech, nobody told it to be. It got 6 of 8 sentences it never saw:
+It speaks whatever you write: the plant is Czech, nobody told it to be. Some sentences it never saw, it gets right; some, it doesn't:
 
 | you say | the plant |
 |---|---|
@@ -295,7 +295,7 @@ It speaks whatever you write: the plant is Czech, nobody told it to be. It got 6
 | *umyj nádobí* | "to neumim" |
 | *ahoj kytko* | checks its soil (should have waved) |
 
-Twelve wordings per trick are not many. Add more and it guesses better.
+Twelve wordings per trick are not many. Add more and it guesses better. Found a better way? Share it.
 
 **Run:** the notebook's second half, or `./mine.sh robots/kytka`; then `MODEL=robots/kytka/model ./flash.sh`.
 On the board the plant uses Franta's parts and pins: the SHT40 (it asks `humidity()`), a servo on pin 17, the buzzer
