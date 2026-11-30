@@ -3,12 +3,17 @@ description: You made a robot of your own (or tried to). Show it!
 labels: ["my robot"]
 body:
   - type: input
-    attributes: {label: "What is it?", placeholder: "a plant that complains, a cat feeder, a lamp…"}
+    id: what
+    attributes: {label: "What is it?", placeholder: "a plant that complains, a cat feeder…"}
   - type: input
+    id: language
     attributes: {label: "Language of its tricks", placeholder: "Czech, English, Swahili…"}
   - type: textarea
+    id: tricks
     attributes: {label: "Its tricks", description: "paste tricks.jsonl or describe them"}
   - type: textarea
-    attributes: {label: "What you asked, what it answered", description: "sentences it never saw; failures are welcome"}
+    id: answers
+    attributes: {label: "What you asked, what it wrote", description: "sentences it never saw; failures are welcome"}
   - type: textarea
-    attributes: {label: "Photo, video, link (optional)"}
+    id: links
+    attributes: {label: "Photo, video, Hugging Face link (optional)"}

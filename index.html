@@ -48,12 +48,22 @@ p.more{color:#6a665c;font-size:15px;margin-top:22px;line-height:1.7}p.more a{col
 <a class="card" href="https://github.com/moudrkat/ai-in-your-hand#readme"><b>The tutorial</b><span>six short steps to start · what to buy for each · every number measured</span></a>
 <a class="card" href="https://github.com/moudrkat/esp32-robot"><b>Franta, the car</b><span>build it in courses · it speaks Czech or English · teach it tricks</span></a>
 <p style="margin:14px 0 0;line-height:1.6"><b>Have a coding agent?</b> (Claude Code, Codex, Cursor…) Open the playground in it and say <i>"walk me through lesson 1"</i>. It knows what to run, what to wire, and where to buy the parts in your country.</p>
-<h2>Robots so far</h2>
-<div class="crew">
+<h2>Robots born here</h2>
+<p style="margin:0 0 8px;color:#6a665c">Every model tagged <code>ai-in-your-hand</code> on Hugging Face shows up here. The notebook's last cells do the tagging.</p>
+<div class="crew" id="born">
 <figure><img src="assets/franta.svg" alt="" style="height:70px">Franta<br>a car, Czech &amp; English</figure>
 <figure><img src="assets/kytka.svg" alt="" style="height:74px">kytka<br>a Czech plant</figure>
-<figure><div style="height:70px;width:90px;border:2px dashed #c9c3b2;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#c9c3b2;margin:0 auto 4px">?</div><a href="https://github.com/moudrkat/ai-in-your-hand/blob/main/CONTRIBUTING.md" style="color:#1450af">yours goes here</a></figure>
 </div>
+<script>
+fetch("https://huggingface.co/api/models?filter=ai-in-your-hand&sort=lastModified&limit=60").then(r=>r.json()).then(ms=>{
+  const box=document.getElementById("born"), pics=["chip3po","kytka","franta","maxwell","attention"];
+  ms.forEach((m,i)=>{const [who,name]=m.id.split("/");const f=document.createElement("figure");
+    const a=document.createElement("a");a.href="https://huggingface.co/"+m.id;a.style.color="#1450af";a.textContent=name.replace(/-esp32$/,"");
+    const img=document.createElement("img");img.src="assets/"+pics[i%pics.length]+".svg";img.alt="";img.style.height="60px";
+    f.append(img,a,document.createElement("br"),"by "+who);box.append(f);});
+  const add=document.createElement("figure");add.innerHTML='<div style="height:60px;width:80px;border:2px dashed #c9c3b2;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#c9c3b2;margin:0 auto 4px">?</div><a href="https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb" style="color:#1450af">yours, next</a>';box.append(add);
+}).catch(()=>{});
+</script>
 <p style="line-height:1.6">What small models can do on a chip caught me, and together we can come up with much more. Bring your own idea: a plant, a cat feeder, a model in a language nobody tried. <a href="https://github.com/moudrkat/ai-in-your-hand/discussions" style="color:#1450af">Discussions</a> · <a href="https://github.com/moudrkat/ai-in-your-hand/blob/main/CONTRIBUTING.md" style="color:#1450af">how to join in</a></p>
 <h2>The crew</h2>
 <div class="crew">
