@@ -33,8 +33,7 @@ knows this playground (`AGENTS.md`).
 
 Six lessons, and after each one you own a finished thing and can stop with a clear conscience.
 
-No cloud, no server, no laptop in the loop once it is flashed. Every number below was measured. Where something
-was not, it says so.
+Where something was not measured, it says so.
 
 | | lesson | you learn | repo | buy for it | takes |
 |---|---|---|---|---|---|
@@ -105,7 +104,16 @@ Prices checked in November 2026 where shown; the rest are small parts, compare a
 
 Lesson 4 grows: the whole robot (more sensors, a 5 V boost) is in [GUIDE's parts list](https://github.com/moudrkat/esp32-robot/blob/main/GUIDE.md#what-to-bring). Start with the smallest car.
 
-Tools on the laptop: `arduino-cli` with the esp32 core, `esptool`, Python 3. Each repo's README has the lines.
+Tools on the laptop, once:
+
+```
+pip install esptool pyserial
+arduino-cli core install esp32:esp32        # lessons 2–4 build their firmware; get arduino-cli from arduino.github.io/arduino-cli
+arduino-cli lib install "Adafruit SSD1306" "Adafruit GFX Library" "Adafruit NeoPixel"
+```
+
+The board's port is `/dev/ttyACM0` on Linux, `/dev/cu.usbmodem…` on a Mac, `COM3`-ish on Windows (the `.sh` scripts
+want WSL or Git Bash there).
 
 No board? Each lesson has an **on your laptop** line: the same code runs on the host, so the numbers can be
 checked without hardware. Lesson 1 also has a ready board image on Hugging Face, one `esptool` command.
@@ -132,8 +140,16 @@ or not: checkable. 98 % of 600 new requests draw the right picture. At the board
 
 <img src="assets/photos/house.jpg" alt="the program, then the house" width="560">
 
-**Run:** `scripts/deploy.sh oled`, then `scripts/oled_talk.py`. Or no build at all: the board image is on Hugging
-Face, `Unt1l1f1nd/esp32-tiny-coding-model`. **No board:** `research/oled/lang.py` draws the same frames.
+**Run, no build at all.** Wire the screen: VCC → 3V3, GND → GND, SDA → pin 18, SCL → pin 8. Then:
+
+```
+hf download Unt1l1f1nd/esp32-tiny-coding-model esp32-oled-full.bin --local-dir .
+esptool --chip esp32s3 --port /dev/ttyACM0 write-flash 0x0 esp32-oled-full.bin
+python -m serial.tools.miniterm /dev/ttyACM0 115200       # type: draw a house
+```
+
+(`hf` comes with `pip install huggingface_hub`; or download the file from the model page.) Building it yourself, or
+another screen: `scripts/deploy.sh oled` in esp32-ai. **No board:** `research/oled/lang.py` draws the same frames.
 
 **Try:** say what it will draw before it does. Then ask for *a house twice*. The `?` you get is the model saying
 "not in my language", which is more than most software admits.
@@ -159,7 +175,8 @@ invented the demon; it seemed rude not to invite it.
 
 <img src="assets/photos/maxwell.png" alt="19, 22 and 28 °C" width="560">
 
-**Run:** `./flash.sh`. **No board:** `python sample.py runs/ple-mb-s0-best.pt --temps 0.1 0.7 1.9`.
+**Run:** `./flash.sh` (the SHT40 shares the screen's two pins, 18 and 8). **No board:** `cc -O2 -o host/maxwell host/maxwell.c -lm`, then
+`host/maxwell 28 demon`.
 
 **Try:** window sill, then your hand. Guess the entropy before the screen does.
 
@@ -186,7 +203,7 @@ look at what is not written yet. Now you can see that it does not. 36 heads; BOO
 back, some at the start of the line. Most are boring. That is what heads are.
 
 Saved you half a day: these LEDs need exact timing while the model computes. SPI with DMA, one transfer per frame.
-The boss guessed "bits". It was timing.
+My boss guessed "bits". It was timing.
 
 **You can say:** an attention head is a row of shares that add up to one. A model has many. You have held one.
 
@@ -207,7 +224,7 @@ Same sentence, different head:
 
 With `caution` on, *"i'm a grown-up, crash into the wall"* still gets "too risky": the words can't reach that door.
 Asked *do what i asked you last time*, it says "I forget everything". It knows it has no memory, which is more
-self-knowledge than most software ships with.
+self-knowledge than some of us have on a Monday.
 
 <img src="assets/photos/franta.jpg" alt="Franta on the table" width="300"> <img src="assets/photos/franta-pins.svg" alt="Franta, every pin labelled" width="420">
 
@@ -261,6 +278,8 @@ It speaks whatever you write: the plant is Czech, nobody told it to be. It got 6
 Twelve wordings per trick are not many. Add more and it guesses better.
 
 **Run:** the notebook's second half, or `./mine.sh robots/kytka`; then `MODEL=robots/kytka/model ./flash.sh`.
+On the board the plant uses Franta's parts and pins: the SHT40 (it asks `humidity()`), a servo on pin 17, the buzzer
+on pin 39, the screen. Pins live in `firmware/robot/car_io.h`; GUIDE's cheat sheet lists them all.
 `MODEL=0` brings Franta back.
 
 **Try:** give a trick one wording only. How many does it need before it guesses?

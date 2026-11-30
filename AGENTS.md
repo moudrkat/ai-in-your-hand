@@ -1,6 +1,6 @@
 # For agents (Claude Code, Codex, Cursor, Copilot…)
 
-This repo is a playground with a six-step tutorial: a 4 M-parameter language model on an ESP32-S3 that writes programs, reads
+This repo is a playground with a six-step tutorial: 3–4 M-parameter language models on an ESP32-S3 that writes programs, reads
 a thermometer, shows an attention head on LEDs and drives a car; in lessons 5 and 6 the user trains models of their own
 (`colab.ipynb`, or `./teach.sh` / `./mine.sh` in esp32-robot on a GPU). The user wants to learn by doing. Your job:
 get the board flashed, read the outputs with them, explain the numbers in their words, and invent nothing.
@@ -10,8 +10,8 @@ Every number in `README.md` is measured; if theirs differ, show both.
 
 | lesson | repo | flash | talk | on the laptop, no board |
 |---|---|---|---|---|
-| 1 program | `moudrkat/esp32-ai` | `scripts/deploy.sh oled` (or the Hugging Face image with `esptool`) | `scripts/oled_talk.py` | `research/oled/lang.py` reference interpreter |
-| 2 temperature | `moudrkat/maxwell-on-a-chip` | `./flash.sh` | the screen | `python sample.py … --temps 0.1 0.7 1.9`, `host/` C |
+| 1 program | `moudrkat/esp32-ai` | no build: `hf download Unt1l1f1nd/esp32-tiny-coding-model esp32-oled-full.bin --local-dir .` then `esptool --chip esp32s3 --port <port> write-flash 0x0 esp32-oled-full.bin` (building it: `scripts/deploy.sh oled`, needs a trained model) | `python -m serial.tools.miniterm <port> 115200` | `research/oled/lang.py` reference interpreter |
+| 2 temperature | `moudrkat/maxwell-on-a-chip` | `./flash.sh` | the screen | `cc -O2 -o host/maxwell host/maxwell.c -lm && host/maxwell 28 demon` (`sample.py` needs a checkpoint from `./train.sh`) |
 | 3 attention | `moudrkat/attention-in-your-hand` | `./flash.sh` | `python talk.py`, `@tri`, `@head L H` | none yet; the square is the point |
 | 4 wheels | `moudrkat/esp32-robot` | `./flash.sh` | `python talk.py` | `research/robot/` scripts |
 | 5 a trick | `colab.ipynb` or `./teach.sh` | `MODEL=model-teach ./flash.sh` | `python talk.py` | the notebook asks the model |
