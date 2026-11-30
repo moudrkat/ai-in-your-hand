@@ -4,7 +4,7 @@
 
 **Hi, I'm čipek.** Three million numbers, and I fit in your palm. Every lesson is quick, and after each one you keep
 what you made. In a hurry? **[Train a model in Colab](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)**:
-no board, free GPU, about five minutes for both. · [The course as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
+no board, free GPU, about five minutes for both. · [The playground as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
 
 **They really said this** (on the chip, unless marked):
@@ -16,6 +16,11 @@ no board, free GPU, about five minutes for both. · [The course as a page](https
 | *do what i asked you last time again* | Franta: **I forget everything** |
 | *do a little dance*, `angry` at 0.6 | Franta: **no!** (measured on a computer) |
 | *umyj nádobí* | a Czech plant: **to neumim** (computer) |
+
+**You can do this, and here is why:** the models are tiny, so one trains in under a minute in a free browser tab.
+They write a tiny language, so you see at once whether it worked. Nothing to install to start; the board comes later
+and costs about $10. Every step was run and measured, and ends with something that works. Stuck? Your coding agent
+knows this playground (`AGENTS.md`).
 
 **Open source, all of it, free.** Code MIT, text CC BY; the models, the data rules and every measurement are in the repos. **You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
 
@@ -54,7 +59,7 @@ LEDs and a car. Others are exploring nearby too, for example
 (a sentence becomes a pin command or an automation rule), [Barista](https://huggingface.co/slvDev/esp32-ai-barista)
 (answers about coffee) and
 [JapaneseTinyAgentLM](https://huggingface.co/ayousanz/JapaneseTinyAgentLM-Action-3M) (Japanese sentences become robot
-actions). This course is about seeing what such a small model does, inside and out, and making one of your own.
+actions). This playground is about seeing what such a small model does, inside and out, and making one of your own.
 
 ## Join in
 

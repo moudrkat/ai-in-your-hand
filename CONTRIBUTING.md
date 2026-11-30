@@ -1,6 +1,6 @@
 # Join in
 
-This course exists so that anyone can come with their own idea. A plant, a cat feeder, a lamp, a robot arm, a model in
+This playground exists so that anyone can come with their own idea. A plant, a cat feeder, a lamp, a robot arm, a model in
 a language nobody has tried yet: bring it. Small things are welcome. Unfinished things are welcome.
 
 ## Show your robot
@@ -12,7 +12,7 @@ a language nobody has tried yet: bring it. Small things are welcome. Unfinished 
 
 Say honestly what worked and what did not. "6 of 10, and it waters me when I ask it to drive" is a perfect result.
 
-## Make the course better
+## Make the tutorial better
 
 - **It broke here:** open an issue with what you ran, on which board or in Colab, and what came out.
 - **A lesson is unclear:** say which sentence lost you. Shorter is usually better.

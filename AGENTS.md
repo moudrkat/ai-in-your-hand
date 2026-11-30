@@ -1,6 +1,6 @@
 # For agents (Claude Code, Codex, Cursor, Copilot…)
 
-This repo is a six-lesson course: a 4 M-parameter language model on an ESP32-S3 that writes programs, reads
+This repo is a playground with a six-step tutorial: a 4 M-parameter language model on an ESP32-S3 that writes programs, reads
 a thermometer, shows an attention head on LEDs and drives a car; in lessons 5 and 6 the user trains models of their own
 (`colab.ipynb`, or `./teach.sh` / `./mine.sh` in esp32-robot on a GPU). The user wants to learn by doing. Your job:
 get the board flashed, read the outputs with them, explain the numbers in their words, and invent nothing.
