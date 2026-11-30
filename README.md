@@ -7,6 +7,16 @@ what you made. In a hurry? **[Train a model in Colab](https://colab.research.goo
 no board, free GPU, about five minutes for both. · [The playground as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
 
+## Start here, today, no board
+
+1. **[Open the Colab notebook](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)** and press **Run all**. Free, in your browser, about 5 minutes.
+2. You now have two models you trained: Franta with a new trick, and a robot of your own. **Ask them things** in the
+   notebook and see what they write. Change the tricks and run again.
+3. **Order the parts** for lesson 1: a board (**N16R8**), a small screen, a cable ([shopping list](#shopping-list)), or
+   ask your coding agent to find them in your country. The board is about $7–14.
+4. When the board arrives: **three commands** and it draws a house ([lesson 1](#1--the-chip-writes-a-program)). Your own
+   robot's model goes on next ([lesson 6](#6--a-robot-of-your-own)).
+
 **They really said this** (on the chip, unless marked):
 
 | you said | it said |
