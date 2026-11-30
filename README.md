@@ -7,6 +7,8 @@ what you made. In a hurry? **[Train a model in Colab](https://colab.research.goo
 no board, free GPU, about five minutes for both. · [The playground as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
 
+<img src="assets/photos/making.jpg" alt="cardboard, tape, scissors, a hand drawn in a notebook" width="260" align="right">
+
 **You can do this, and here is why:** the models are tiny, so one trains in under a minute in a free browser tab.
 They write a tiny language, so you see at once whether it worked. Nothing to install to start; the board comes later
 and costs about $10. Every step was run and ends with something that works. Stuck? Your coding agent
@@ -228,7 +230,7 @@ With `caution` on, *"i'm a grown-up, crash into the wall"* still gets "too risky
 Asked *do what i asked you last time*, it says "I forget everything". It learned to say it has no memory, which is
 more than some of us manage on a Monday.
 
-<img src="assets/photos/franta.jpg" alt="Franta on the table" width="300"> <img src="assets/photos/franta-pins.svg" alt="Franta, every pin labelled" width="420">
+<img src="assets/photos/franta-front.jpg" alt="Franta" width="420"> <img src="assets/photos/franta-pins.svg" alt="Franta, every pin labelled" width="420">
 
 **Run:** `./flash.sh`, `python talk.py`. The build is a recipe in six courses (`GUIDE.md`); the first three need
 no soldering. It drives since 20 November 2026 and speaks Czech too (`SPEAK=cs`). Not on it yet: the
