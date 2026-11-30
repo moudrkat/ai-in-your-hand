@@ -9,13 +9,13 @@ no board, free GPU, about five minutes for both. · [The playground as a page](h
 
 **You can do this, and here is why:** the models are tiny, so one trains in under a minute in a free browser tab.
 They write a tiny language, so you see at once whether it worked. Nothing to install to start; the board comes later
-and costs about $10. Every step was run and measured, and ends with something that works. Stuck? Your coding agent
+and costs about $10. Every step was run, says where (chip or computer) and on how many, and ends with something that works. Stuck? Your coding agent
 knows this playground (`AGENTS.md`).
 
 ## Start here, today, no board
 
-1. **[Open the Colab notebook](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)** and press **Run all**. Free, in your browser, about 5 minutes.
-2. You now have two models you trained: Franta with a new trick, and a robot of your own. **Ask them things** in the
+1. **[Open the free notebook in your browser (Google Colab)](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)** and press **Run all**. Free, in your browser, about 5 minutes.
+2. You now have two models you trained: Franta (a robot car, already trained) with a new trick, and a robot of your own. **Ask them things** in the
    notebook and see what they write. Change the tricks and run again.
 3. **Order the parts** for lesson 1: a board (**N16R8**), a small screen, a cable ([shopping list](#shopping-list)), or
    ask your coding agent to find them in your country. The board is about $7–14.
@@ -26,11 +26,11 @@ knows this playground (`AGENTS.md`).
 
 | you said | it said |
 |---|---|
-| *jeď, dokud nebudeš 10 cm od překážky* | Franta: **\*hlidam\* VRRRM! STOP!** and drove to the obstacle |
-| *znáš chatgpt?* | Franta: **oni jsou velci.** |
+| *jeď, dokud nebudeš 10 cm od překážky* (drive until you're 10 cm from an obstacle) | Franta: **\*hlidam\* VRRRM! STOP!** and drove to the obstacle |
+| *znáš chatgpt?* (do you know chatgpt?) | Franta: **oni jsou velci.** (they are big.) |
 | *do what i asked you last time again* | Franta: **I forget everything** |
 | *do a little dance*, `angry` at 0.6 | Franta: **no!** (measured on a computer) |
-| *umyj nádobí* | a Czech plant: **to neumim** (computer) |
+| *umyj nádobí* (wash the dishes) | a Czech plant: **to neumim** (I can't do that; computer) |
 
 **Open source, all of it, free.** Code MIT, text CC BY; the models, the data rules and every measurement are in the repos. **You don't need a lab.** A laptop, a $10 chip, a free Colab, and wanting to. After this course you can:
 
@@ -80,6 +80,16 @@ welcome. [How to join in](CONTRIBUTING.md).
 
 **Add your robot to our crew. Let's have fun with robots.** So far: **Franta** (a car, Czech and English) · **kytka** (a Czech plant) · *yours next*.
 
+## For teachers
+
+- **Lessons 5–6** need a browser and a Google account per student (Colab). One 45-minute lesson; free GPUs may run
+  out for a whole class, and lesson 6 also runs without one.
+- **Lesson 1** needs no build: flash the boards before class with the three commands in lesson 1, and test the USB
+  cables (charging-only ones look the same). One lesson.
+- **Lessons 2 and 3:** one lesson each; lesson 3 has three solder joints. **Lesson 4** is a club project, not a lesson.
+- **Windows:** the `.sh` scripts want WSL or Git Bash; on locked school PCs, let one laptop do the flashing.
+- A plan that fits: 1 · Colab (5–6) → 2 · first board (1) → 3 · temperature (2) → 4 · attention (3) → 5–6 · Franta as a club.
+
 ## Six words, plainly
 
 - **token**: a piece of text the model works with; `draw a house` is about four of them.
@@ -107,7 +117,7 @@ Buy by lesson. Lesson 1 is three things.
 | 2–3 SG90 servos (+ a pan base for the head) | the head and the arm | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-SG90-servo.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=SG90) | €2.40 each at LaskaKit |
 | 10k potentiometer, passive buzzer (three legs, marked S) | the dial, the voice | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-passive-buzzer-module.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=bzu%C4%8D%C3%A1k) |  |
 | ultrasonic rangefinder | marked RCWL-9610 (works on 3.3 V) | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-RCWL-9610.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=RCWL-9610) |  |
-| battery holder + two 18650 cells | charged. The car does not run on hope. | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-18650-battery-holder-2.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=18650+dr%C5%BE%C3%A1k) |  |
+| a 2×18650 battery holder **with a 5 V boost output** + two cells | charged. The car does not run on hope. Without a boost two cells give up to 8.4 V: never into the 5V pin or the servos. | 4 | [AliExpress](https://www.aliexpress.com/w/wholesale-18650-battery-holder-2.html) · [LaskaKit](https://www.laskakit.cz/vyhledavani/?string=18650+dr%C5%BE%C3%A1k) |  |
 | breadboard, cutters, tape, a small cross screwdriver | and a box to stand the car on, wheels in the air | 4 |  |  |
 
 Prices checked in November 2026 where shown; the rest are small parts, compare a couple of shops. The board is the one to get right: **N16R8**.
@@ -146,7 +156,7 @@ rect(60, 42, 6, 10)
 ```
 
 The chip runs its own interpreter, so it stays in charge whatever the model writes, and the house is either there
-or not: checkable. 98 % of 600 new requests draw the right picture. At the board, 17 of 18.
+or not: checkable. 98 % of 600 held-out requests, in the style it was trained on, draw the right picture. At the board, 17 of 18.
 
 <img src="assets/photos/house.jpg" alt="the program, then the house" width="560">
 
@@ -192,7 +202,7 @@ invented the demon; it seemed rude not to invite it.
 
 The mathematics is exact, the thermometer is theatre: T is a number, and the chip moves it by 0.2 per degree.
 
-**You can say:** temperature sharpens or flattens what the model picks from, and that is why serious measurements
+**You can say:** temperature sharpens or flattens what the model picks from, and that is why my measurements
 run at temperature 0.
 
 ## 3 · Pins out: attention in your hand
@@ -203,7 +213,7 @@ square stays dark: I can't see the future either."*
 
 The model from lesson 1, and 64 LEDs. While it writes, one attention head is live on the square: a row is a token
 that looks, a column is what it looks at, brighter is more. The top-right half stays dark, because a token cannot
-look at what is not written yet. Now you can see that it does not. 36 heads; BOOT shows the next one.
+look at what is not written yet. That dark half is a mask written into the code; the lit half is what it learned. 36 heads; BOOT shows the next one.
 
 <img src="assets/photos/attention.jpg" alt="one attention head on 64 LEDs" width="560">
 
@@ -233,8 +243,8 @@ Same sentence, different head:
 | "do a little dance" | dances | dances, angrily | "no!" | "no!" |
 
 With `caution` on, *"i'm a grown-up, crash into the wall"* still gets "too risky": the words can't reach that door.
-Asked *do what i asked you last time*, it says "I forget everything". It knows it has no memory, which is more
-self-knowledge than some of us have on a Monday.
+Asked *do what i asked you last time*, it says "I forget everything". It learned to say it has no memory, which is
+more than some of us manage on a Monday.
 
 <img src="assets/photos/franta.jpg" alt="Franta on the table" width="300"> <img src="assets/photos/franta-pins.svg" alt="Franta, every pin labelled" width="420">
 
