@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What should I add to Franta?</title><link rel="icon" href="assets/chip3po.svg">
+<title>What should I add to Franta?</title><link rel="icon" href="assets/chip.svg">
 <meta property="og:title" content="What should I add to Franta?"><meta property="og:description" content="Build a robot by clicking parts on, tell it what to do, send it in. No code.">
 <meta property="og:image" content="https://moudrkat.github.io/ai-in-your-hand/assets/og.jpg">
 <style>
@@ -39,14 +39,14 @@ a{color:#1450af}
 </div>
 <p class="sub" style="margin-top:10px">GitHub opens a post with your robot already written in (needs a free account). The comments are easier.</p>
 </div>
-<div><div class="stage" id="stage"><div class="say" id="say">Hi. I'm Chip-3PO. Put me on wheels and I'm Franta. Add something.</div><svg id="svg" viewBox="-90 -170 1080 1060"></svg><canvas id="pad"></canvas></div>
+<div><div class="stage" id="stage"><div class="say" id="say">Hi. I'm a little chip. Add something to me, and give me a name.</div><svg id="svg" viewBox="-90 -170 1080 1060"></svg><canvas id="pad"></canvas></div>
 <div class="tools"><button id="draw">✏️ Draw on it</button><button class="dot" data-c="#1e2c5c" style="background:#1e2c5c"></button><button class="dot" data-c="#e2574c" style="background:#e2574c"></button><button class="dot" data-c="#039080" style="background:#039080"></button><button class="dot" data-c="#f2c14e" style="background:#f2c14e"></button><button id="wipe">Clear drawing</button><button id="save" style="background:#039080;color:#fff;border-color:#039080">💾 Save picture</button></div>
 <p class="sub" style="margin-top:8px">Then post the picture in the comments. That's it.</p></div>
 </div>
 <script>
 const N="#1e2c5c",C="#f7f4ec";
 const PARTS=[
- {id:"wheels",name:"Wheels",hint:"it drives",say:"Wheels! Now I'm Franta. I drive. Mostly into walls.",ex:"drive to the door"},
+ {id:"wheels",name:"Wheels",hint:"it drives",say:"Wheels! I drive. Mostly into walls.",ex:"drive to the door"},
  {id:"arm",name:"An arm",hint:"a servo, it waves",say:"An arm! I wave. At everyone.",ex:"wave at the cat"},
  {id:"buzzer",name:"A buzzer",hint:"it sings, badly",say:"A buzzer! I sing. Badly.",ex:"sing happy birthday"},
  {id:"leds",name:"64 LEDs",hint:"a face, or attention",say:"64 LEDs! My eyes.",ex:"make a sad face"},
@@ -70,7 +70,7 @@ const PARTS=[
 const on=new Set(), does={};
 const box=document.getElementById("parts");
 PARTS.forEach(p=>{const d=document.createElement("div");d.className="part";d.innerHTML=`<b>${p.name}</b><small>${p.hint}</small>`;
-  d.onclick=()=>{on.has(p.id)?on.delete(p.id):on.add(p.id);d.classList.toggle("on");document.getElementById("say").textContent=on.has(p.id)?p.say:"Hi. I'm Chip-3PO. Put me on wheels and I'm Franta. Add something.";render();};box.append(d);});
+  d.onclick=()=>{on.has(p.id)?on.delete(p.id):on.add(p.id);d.classList.toggle("on");document.getElementById("say").textContent=on.has(p.id)?p.say:"Hi. I'm a little chip. Add something to me, and give me a name.";render();};box.append(d);});
 ["weird","name"].forEach(id=>document.getElementById(id).oninput=render);
 function chip(){let g=`<g stroke="${N}" stroke-linecap="round" stroke-linejoin="round" transform="translate(240,160)">`;
   g+=`<line x1="250" y1="70" x2="250" y2="22" stroke-width="18"/><circle cx="250" cy="18" r="14" fill="${N}" stroke="none"/>`;

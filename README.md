@@ -1,8 +1,8 @@
 # AI in your hand
 
-<img src="assets/chip3po.svg" alt="Chip-3PO" height="80" align="left">
+<img src="assets/chip.svg" alt="a little chip" height="80" align="left">
 
-**Hi, I'm Chip-3PO.** Fluent in three million parameters, and in any language you train me in. I fit in your palm. Every lesson is quick, and after each one you keep
+**Hi, I'm a little chip.** Three million parameters, and I fit in your palm. Teach me any language you like. Every lesson is quick, and after each one you keep
 what you made. In a hurry? **[Train a model in Colab](https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb)**:
 no board, free GPU, about five minutes for both. · [The playground as a page](https://moudrkat.github.io/ai-in-your-hand/) · [Slides](https://moudrkat.github.io/ai-in-your-hand/deck.html)
 <br clear="left">
@@ -129,7 +129,7 @@ checked without hardware. Lesson 1 also has a ready board image on Hugging Face,
 
 ## 1 · The chip writes a program
 
-<img src="assets/chip3po.svg" alt="" height="44" align="left"> **Chip-3PO:** *"I speak one language, and it is tiny.
+<img src="assets/chip.svg" alt="" height="44" align="left"> **The little chip:** *"I speak one language, and it is tiny.
 That's the whole trick."*
 <br clear="left">
 
@@ -191,7 +191,7 @@ The mathematics is exact, the thermometer is theatre: T is a number, and the chi
 
 ## 3 · Pins out: attention in your hand
 
-<img src="assets/attention.svg" alt="" height="44" align="left"> **Chip-3PO:** *"Look where I look. Half of the
+<img src="assets/attention.svg" alt="" height="44" align="left"> **The little chip:** *"Look where I look. Half of the
 square stays dark: I can't see the future either."*
 <br clear="left">
 
@@ -280,7 +280,7 @@ on pin 39, the screen. Pins live in `firmware/robot/car_io.h`; GUIDE's cheat she
 `MODEL=0` brings Franta back.
 
 **Try:** give a trick one wording only. How many does it need before it guesses? Then name it: a trick for
-*"what's your name?"* that writes the name on its screen. Chip-3PO writes programs in lesson 1, Franta drives the car,
+*"what's your name?"* that writes the name on its screen. The chip in lesson 1 has no name yet, Franta drives the car,
 yours is called whatever you teach it.
 
 ## Credits and licence
