@@ -51,16 +51,18 @@ p.more{color:#6a665c;font-size:15px;margin-top:22px;line-height:1.7}p.more a{col
 <h2>Robots born here</h2>
 <p style="margin:0 0 8px;color:#6a665c">Every model tagged <code>ai-in-your-hand</code> on Hugging Face shows up here. The notebook's last cells do the tagging.</p>
 <div class="crew" id="born">
-<figure><img src="assets/franta.svg" alt="" style="height:70px">Franta<br>a car, Czech &amp; English</figure>
-<figure><img src="assets/kytka.svg" alt="" style="height:74px">kytka<br>a Czech plant</figure>
+<figure data-name="franta"><img src="assets/franta.svg" alt="" style="height:70px">Franta<br>a car, Czech &amp; English</figure>
+<figure data-name="kytka"><img src="assets/kytka.svg" alt="" style="height:74px">kytka<br>a Czech plant</figure>
 </div>
 <script>
 fetch("https://huggingface.co/api/models?filter=ai-in-your-hand&sort=lastModified&limit=60").then(r=>r.json()).then(ms=>{
-  const box=document.getElementById("born"), pics=["chip3po","kytka","franta","maxwell","attention"];
+  const box=document.getElementById("born"), pics={franta:"franta",kytka:"kytka"}, rot=["chip3po","maxwell","attention"];
+  const have=new Set(ms.map(m=>m.id.split("/")[1].replace(/-esp32$/,"").toLowerCase()));
+  box.querySelectorAll("figure[data-name]").forEach(f=>{if(have.has(f.dataset.name))f.remove();});
   ms.forEach((m,i)=>{const [who,name]=m.id.split("/");const f=document.createElement("figure");
     const a=document.createElement("a");a.href="https://huggingface.co/"+m.id;a.style.color="#1450af";a.textContent=name.replace(/-esp32$/,"");
-    const img=document.createElement("img");img.src="assets/"+pics[i%pics.length]+".svg";img.alt="";img.style.height="60px";
-    f.append(img,a,document.createElement("br"),"by "+who);box.append(f);});
+    const img=document.createElement("img");const key=name.replace(/-esp32$/,"").toLowerCase();img.src="assets/"+(pics[key]||rot[i%rot.length])+".svg";img.alt="";img.style.height="60px";
+    f.append(img,a,document.createElement("br"),"by "+who);if(m.id==="Unt1l1f1nd/franta-esp32")a.textContent="Franta";box.append(f);});
   const add=document.createElement("figure");add.innerHTML='<div style="height:60px;width:80px;border:2px dashed #c9c3b2;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#c9c3b2;margin:0 auto 4px">?</div><a href="https://colab.research.google.com/github/moudrkat/ai-in-your-hand/blob/main/colab.ipynb" style="color:#1450af">yours, next</a>';box.append(add);
 }).catch(()=>{});
 </script>
