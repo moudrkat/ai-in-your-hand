@@ -126,6 +126,8 @@ let pen="#e2574c", down=false;
 // Size the drawing canvas from the pad's own box (the stage border-box is 4px bigger: the border).
 function fit(){const r=pad.getBoundingClientRect();const img=ctx.getImageData(0,0,pad.width||1,pad.height||1);pad.width=Math.round(r.width*2);pad.height=Math.round(r.height*2);ctx.putImageData(img,0,0);}
 fit(); addEventListener("resize",fit);
+// the page can re-lay itself out after load (an image arrives, fonts swap): keep the canvas the size of the pad
+if(window.ResizeObserver) new ResizeObserver(()=>{const r=pad.getBoundingClientRect(); if(Math.round(r.width*2)!==pad.width||Math.round(r.height*2)!==pad.height) fit();}).observe(pad);
 const pos=e=>{const r=pad.getBoundingClientRect();return [(e.clientX-r.left)*2,(e.clientY-r.top)*2];};
 pad.onpointerdown=e=>{down=true;const [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);pad.setPointerCapture(e.pointerId);};
 pad.onpointermove=e=>{if(!down)return;const [x,y]=pos(e);ctx.lineTo(x,y);ctx.strokeStyle=pen;ctx.lineWidth=8;ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke();};
