@@ -266,11 +266,11 @@ It speaks whatever you write: the plant is Czech, nobody told it to be. Some sen
 
 | you say | the plant |
 |---|---|
-| *chtěla bys zalít* | checks its soil |
-| *zazpívej písničku* | sings |
-| *už spinkej* | lights off, "zzz" |
-| *umyj nádobí* | "to neumim" |
-| *ahoj kytko* | checks its soil (should have waved) |
+| *chtěla bys zalít* (want some water?) | checks its soil |
+| *zazpívej písničku* (sing a song) | sings |
+| *už spinkej* (go to sleep now) | lights off, "zzz" |
+| *umyj nádobí* (wash the dishes) | "to neumim" (I can't do that) |
+| *ahoj kytko* (hi plant) | checks its soil (should have waved) |
 
 Twelve wordings per trick are not many. Add more and it guesses better. Found a better way? Share it.
 
