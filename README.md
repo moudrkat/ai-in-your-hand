@@ -45,6 +45,15 @@ Assumes you can plug in a USB cable and run three commands. Soldering first appe
 **Have a coding agent?** Clone this repo, open it in Claude Code, Codex or Cursor and say *"walk me through lesson 1"*.
 `AGENTS.md` tells it what to run, what to wire, what not to touch, and how to find the parts in your country.
 
+## Join in
+
+This is not only a course. Come with your own idea: a plant, a cat feeder, a model in a language nobody has tried yet.
+Show it in [Discussions](https://github.com/moudrkat/ai-in-your-hand/discussions), add it to `robots/` in
+[esp32-robot](https://github.com/moudrkat/esp32-robot), tell us where a lesson lost you. Small and unfinished is
+welcome. [How to join in](CONTRIBUTING.md).
+
+Robots so far: **Franta** (a car, Czech and English) · **kytka** (a Czech plant) · *yours goes here*.
+
 ## Six words, plainly
 
 - **token**: a piece of text the model works with; `draw a house` is about four of them.

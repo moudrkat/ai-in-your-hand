@@ -1,0 +1,14 @@
+name: Here's my robot
+description: You made a robot of your own (or tried to). Show it!
+labels: ["my robot"]
+body:
+  - type: input
+    attributes: {label: "What is it?", placeholder: "a plant that complains, a cat feeder, a lamp…"}
+  - type: input
+    attributes: {label: "Language of its tricks", placeholder: "Czech, English, Swahili…"}
+  - type: textarea
+    attributes: {label: "Its tricks", description: "paste tricks.jsonl or describe them"}
+  - type: textarea
+    attributes: {label: "What you asked, what it answered", description: "sentences it never saw; failures are welcome"}
+  - type: textarea
+    attributes: {label: "Photo, video, link (optional)"}

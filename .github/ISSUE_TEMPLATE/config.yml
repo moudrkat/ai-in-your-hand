@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: An idea, a question, or just hello
+    url: https://github.com/moudrkat/ai-in-your-hand/discussions
+    about: Discussions are the place for ideas, questions and robots in progress.

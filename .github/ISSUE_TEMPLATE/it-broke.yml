@@ -1,0 +1,12 @@
+name: It broke here
+description: Something did not run, or ran and did something odd.
+labels: ["bug"]
+body:
+  - type: input
+    attributes: {label: "Which lesson?", placeholder: "lesson 6, Colab"}
+  - type: input
+    attributes: {label: "Where did you run it?", placeholder: "Colab T4 / my laptop (OS) / board N16R8"}
+  - type: textarea
+    attributes: {label: "What you ran", render: shell}
+  - type: textarea
+    attributes: {label: "What came out", description: "the last lines are enough", render: text}
