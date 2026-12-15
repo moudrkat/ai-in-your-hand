@@ -2,6 +2,19 @@
 Slide 7's Popelka line stays Czech on purpose, with a small English gloss: the joke is that it doesn't translate."""
 
 TEXT = {
+    "for step in range(args.steps):                   # 36 000 kroků\n    # ř. 202–204: rychlost učení\n    qat = args.qat_from is not None and step &gt;= args.qat_from  # od kroku 20 000\n    x, y, c = train_b()                          # 64 úryvků po 256 tokenech\n    opt.zero_grad(set_to_none=True)\n    with AsOnChip(model, qat):                   # váhy jako v čipu\n        _, loss = model(x, y, cond=c)            # jak moc vedle byl tip na další kousek\n        loss.backward()                          # kterým směrem posunout čísla\n    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n    opt.step()                                   # trochu je posuň":
+        "for step in range(args.steps):                   # 36,000 steps\n    # lines 202–204: learning rate\n    qat = args.qat_from is not None and step &gt;= args.qat_from  # from step 20,000\n    x, y, c = train_b()                          # 64 snippets of 256 tokens\n    opt.zero_grad(set_to_none=True)\n    with AsOnChip(model, qat):                   # weights as on the chip\n        _, loss = model(x, y, cond=c)            # how far off the guess of the next piece was\n        loss.backward()                          # which way to nudge the numbers\n    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n    opt.step()                                   # nudge them a little",
+    "def fake_quant(w, group=QGROUP):\n    rows, cols = w.shape\n    pad = (-cols) % group\n    x = torch.nn.functional.pad(w.float(), (0, pad)).reshape(rows, -1, group)\n    sc = (x.abs().amax(dim=2, keepdim=True) / 7).clamp_min(1e-8).half().float()\n    return (torch.clamp(torch.round(x / sc), -7, 7) * sc).reshape(rows, -1)[:, :cols].to(w.dtype)\n    #       ↑ zaokrouhli na celé číslo od −7 do 7, krát měřítko skupiny\n\n# AsOnChip (ř. 87–101): dopředu počítá se zaokrouhlenými,\n# gradient se přičte k nezaokrouhleným (straight-through)":
+        "def fake_quant(w, group=QGROUP):\n    rows, cols = w.shape\n    pad = (-cols) % group\n    x = torch.nn.functional.pad(w.float(), (0, pad)).reshape(rows, -1, group)\n    sc = (x.abs().amax(dim=2, keepdim=True) / 7).clamp_min(1e-8).half().float()\n    return (torch.clamp(torch.round(x / sc), -7, 7) * sc).reshape(rows, -1)[:, :cols].to(w.dtype)\n    #       ↑ round to a whole number from −7 to 7, times the group&#x27;s scale\n\n# AsOnChip (lines 87–101): the forward pass uses the rounded ones,\n# the gradient goes to the unrounded ones (straight-through)",
+    "ř. 201–214": "lines 201–214",
+    "ř. 78–84": "lines 78–84",
+    "def check(src):\n    try:\n        tree = ast.parse(src)\n    except SyntaxError as e:\n        raise LangError(f&quot;syntax: {e.msg}&quot;)\n    for node in ast.walk(tree):\n        if not isinstance(node, ALLOWED):\n            raise LangError(\n                f&quot;not in the language: {type(node).__name__}&quot;)\n# ř. 280–295 vynechány\n            elif f not in PURE:\n                raise LangError(f&quot;unknown function {f}&quot;)":
+        "def check(src):\n    try:\n        tree = ast.parse(src)\n    except SyntaxError as e:\n        raise LangError(f&quot;syntax: {e.msg}&quot;)\n    for node in ast.walk(tree):\n        if not isinstance(node, ALLOWED):\n            raise LangError(\n                f&quot;not in the language: {type(node).__name__}&quot;)\n# lines 280–295 left out\n            elif f not in PURE:\n                raise LangError(f&quot;unknown function {f}&quot;)",
+    "// ř. 224–225\nfor (int k = 0; k &lt; F__N; k++)\n  if ((int)strlen(OL_FN[k]) == t-&gt;len\n      &amp;&amp; !memcmp(OL_FN[k], m-&gt;src + t-&gt;start, t-&gt;len)) f = k;\nif (f &lt; 0) { char b[64];\n  snprintf(b, sizeof b, &quot;unknown function %.*s&quot;,\n           t-&gt;len &gt; 20 ? 20 : t-&gt;len, m-&gt;src + t-&gt;start);\n  return ol_fail(m, b); }\n// ř. 410\nif (++m-&gt;steps &gt; OL_MAX_STEPS)\n  return ol_fail(m, &quot;too many steps&quot;);":
+        "// lines 224–225\nfor (int k = 0; k &lt; F__N; k++)\n  if ((int)strlen(OL_FN[k]) == t-&gt;len\n      &amp;&amp; !memcmp(OL_FN[k], m-&gt;src + t-&gt;start, t-&gt;len)) f = k;\nif (f &lt; 0) { char b[64];\n  snprintf(b, sizeof b, &quot;unknown function %.*s&quot;,\n           t-&gt;len &gt; 20 ? 20 : t-&gt;len, m-&gt;src + t-&gt;start);\n  return ol_fail(m, b); }\n// line 410\nif (++m-&gt;steps &gt; OL_MAX_STEPS)\n  return ol_fail(m, &quot;too many steps&quot;);",
+    "Napiš Frantovi": "Talk to Franta",
+    "heslo pyvanoce": "password pyvanoce",
+    "pak 192.168.4.1": "then 192.168.4.1",
     "Tři oříšky pro Frantu": "Three Wishes for Franta",
     "Dneska to bude…": "Tonight it's going to be…",
     "…fakt těžká…": "…a really heavy…",
@@ -14,7 +27,7 @@ TEXT = {
     # slide 5
     "mobil je jen klávesnice · celá AI je v čipu": "the phone is just a keyboard · all the AI is in the chip",
     # slide 6
-    "jeď, dokud nebudeš 10 cm od překážky": "drive until you're 10 cm from an obstacle",
+    "jeď, dokud nebudeš 10 cm od překážky": "jeď, dokud nebudeš 10 cm od překážky <small>(drive until you're 10 cm from an obstacle)</small>",
     "ruka před něj": "hand in front of it",
     # slide 7
     "předpona (log)": "prefix (log)",
@@ -49,16 +62,12 @@ TEXT = {
     "Pod kapotou slePYše: dvě hlídky": "Under slePYš's hood: two guards",
     "kontrola přes AST": "AST check",
     "· na počítači, když se dělají data": "· on the computer, while the data is made",
-    "· AST = strom kódu, pustí jen povolené uzly (zkráceno)": "· AST = the code's tree, only allowed nodes pass (shortened)",
-    "def check(src):\n    tree = ast.parse(src)          # kód → stromeček dílků\n    for node in ast.walk(tree):    # projdi každý dílek\n        if not isinstance(node, ALLOWED):\n            raise LangError(&quot;not in the language&quot;)\n        …\n            elif f not in PURE:\n                raise LangError(f&quot;unknown function {f}&quot;)":
-        "def check(src):\n    tree = ast.parse(src)          # code → a tree of pieces\n    for node in ast.walk(tree):    # visit every piece\n        if not isinstance(node, ALLOWED):\n            raise LangError(&quot;not in the language&quot;)\n        …\n            elif f not in PURE:\n                raise LangError(f&quot;unknown function {f}&quot;)",
+    "· AST = strom kódu, pustí jen povolené uzly · ř. 271–297 bez docstringu": "· AST = the code's tree, only allowed nodes pass · lines 271–297 without the docstring",
     "co neprojde,": "what fails",
     "nejde do dat": "never gets into the data",
     "· v čipu, když Franta napíše program": "· in the chip, when Franta writes a program",
     "runtime/oled_lang.h · C, 696 řádků": "runtime/oled_lang.h · C, 696 lines",
-    "· přečte, postaví strom a spustí (zkráceno)": "· reads it, builds the tree and runs it (shortened)",
-    "for (int k = 0; k &lt; F__N; k++)       // seznam funkcí\n  if (… OL_FN[k] == name …) f = k;\nif (f &lt; 0) … &quot;unknown function %.*s&quot; …\n\nif (++m-&gt;steps &gt; OL_MAX_STEPS)       // 20 000\n  return ol_fail(m, &quot;too many steps&quot;);":
-        "for (int k = 0; k &lt; F__N; k++)       // the list of functions\n  if (… OL_FN[k] == name …) f = k;\nif (f &lt; 0) … &quot;unknown function %.*s&quot; …\n\nif (++m-&gt;steps &gt; OL_MAX_STEPS)       // 20 000\n  return ol_fail(m, &quot;too many steps&quot;);",
+    "· přečte, postaví strom a spustí": "· reads it, builds the tree and runs it",
     "Franta nespustí": "Franta won't run",
     "import numpy": "import numpy",
     # slide 11
@@ -149,8 +158,6 @@ TEXT = {
     "~1 hodina na grafice · PyTorch": "~1 hour on a GPU · PyTorch",
     "a takhle to vypadá v PyTorchi": "and this is what it looks like in PyTorch",
     "(zkráceno, s poznámkami)": "(shortened, with notes)",
-    "for step in range(36_000):\n    x, y = train_b()                  # 64 vět s programem\n    opt.zero_grad()\n    with AsOnChip(model, step &gt;= 20_000):   # od půlky: váhy jako v čipu\n        _, loss = model(x, y)         # jak moc vedle byl tip na další kousek\n        loss.backward()               # kterým směrem posunout čísla\n    opt.step()                        # trochu je posuň":
-        "for step in range(36_000):\n    x, y = train_b()                  # 64 sentences with programs\n    opt.zero_grad()\n    with AsOnChip(model, step &gt;= 20_000):   # from halfway: weights as on the chip\n        _, loss = model(x, y)         # how far off the guess at the next piece was\n        loss.backward()               # which way to move the numbers\n    opt.step()                        # move them a little",
     "znovu": "again",
     "~660 tis.": "~660 k",
     "36 000×": "36,000×",
@@ -171,12 +178,10 @@ TEXT = {
     "16 bitů": "16 bits",
     "8 bitů": "8 bits",
     "místo ve flash: 14,5 MB": "room in flash: 14.5 MB",
-    "→ celý model při každém kousku →": "→ the whole model for every token →",
+    "→ při startu jednou do PSRAM →": "→ copied once into PSRAM at boot →",
     "Čip napíše totéž co PyTorch.": "The chip writes the same as PyTorch.",
     "transformer · 6 vrstev · šířka 192 · 6 hlav · slovník 2 048 tokenů": "transformer · 6 layers · width 192 · 6 heads · vocabulary of 2,048 tokens",
     "zaokrouhlení v kódu": "rounding in code",
-    "def fake_quant(w, group=QGROUP):\n    x = w.reshape(rows, -1, group)                 # váhy po skupinách\n    sc = x.abs().amax(dim=2, keepdim=True) / 7     # měřítko skupiny\n    return torch.clamp(torch.round(x / sc), -7, 7) * sc\n    #      ↑ zaokrouhli na celé číslo od −7 do 7\n\n# AsOnChip: dopředu počítá se zaokrouhlenými,\n# gradient se přičte k nezaokrouhleným (straight-through)":
-        "def fake_quant(w, group=QGROUP):\n    x = w.reshape(rows, -1, group)                 # weights in groups\n    sc = x.abs().amax(dim=2, keepdim=True) / 7     # the group's scale\n    return torch.clamp(torch.round(x / sc), -7, 7) * sc\n    #      ↑ round to a whole number from −7 to 7\n\n# AsOnChip: the forward pass uses the rounded ones,\n# the gradient goes to the unrounded ones (straight-through)",
     "4 bity unesou 16 hodnot, Franta bere 15, ať je to kolem nuly souměrné · každá skupina má své měřítko": "4 bits hold 16 values, Franta uses 15 so it's symmetric around zero · every group has its own scale",
     "Jacob a kol. 2017: učení na zaokrouhlených (QAT)": "Jacob et al. 2017: training on rounded weights (QAT)",
     "Bengio a kol. 2013: gradient skrz zaokrouhlení": "Bengio et al. 2013: the gradient through rounding",
@@ -217,7 +222,8 @@ SCRIPT = {
     '<html lang="cs"': '<html lang="en"',
     'src="franta-ted.svg"': 'src="franta-ted-en.svg"',
     "GPT-2 · 1,5 B": "GPT-2 · 1.5 B",
-    ">8,5 MB<": ">8.5 MB<",
-    ">4,2 MB<": ">4.2 MB<",
+    ">8,1 MB<": ">8.1 MB<",
+    ">4,1 MB<": ">4.1 MB<",
+    ">16,2 MB<": ">16.2 MB<",
     ">2,1 MB · Franta<": ">2.1 MB · Franta<",
 }
