@@ -2,6 +2,7 @@
 Slide 7's Popelka line stays Czech on purpose, with a small English gloss: the joke is that it doesn't translate."""
 
 TEXT = {
+    "ř. 1056–1062": "lines 1056–1062",
     "for step in range(args.steps):                   # 36 000 kroků\n    # ř. 202–204: rychlost učení\n    qat = args.qat_from is not None and step &gt;= args.qat_from  # od kroku 20 000\n    x, y, c = train_b()                          # 64 úryvků po 256 tokenech\n    opt.zero_grad(set_to_none=True)\n    with AsOnChip(model, qat):                   # váhy jako v čipu\n        _, loss = model(x, y, cond=c)            # jak moc vedle byl tip na další kousek\n        loss.backward()                          # kterým směrem posunout čísla\n    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n    opt.step()                                   # trochu je posuň":
         "for step in range(args.steps):                   # 36,000 steps\n    # lines 202–204: learning rate\n    qat = args.qat_from is not None and step &gt;= args.qat_from  # from step 20,000\n    x, y, c = train_b()                          # 64 snippets of 256 tokens\n    opt.zero_grad(set_to_none=True)\n    with AsOnChip(model, qat):                   # weights as on the chip\n        _, loss = model(x, y, cond=c)            # how far off the guess of the next piece was\n        loss.backward()                          # which way to nudge the numbers\n    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n    opt.step()                                   # nudge them a little",
     "def fake_quant(w, group=QGROUP):\n    rows, cols = w.shape\n    pad = (-cols) % group\n    x = torch.nn.functional.pad(w.float(), (0, pad)).reshape(rows, -1, group)\n    sc = (x.abs().amax(dim=2, keepdim=True) / 7).clamp_min(1e-8).half().float()\n    return (torch.clamp(torch.round(x / sc), -7, 7) * sc).reshape(rows, -1)[:, :cols].to(w.dtype)\n    #       ↑ zaokrouhli na celé číslo od −7 do 7, krát měřítko skupiny\n\n# AsOnChip (ř. 87–101): dopředu počítá se zaokrouhlenými,\n# gradient se přičte k nezaokrouhleným (straight-through)":
@@ -59,7 +60,7 @@ TEXT = {
     "zahraj melodii": "zahraj melodii <small>(play a tune)</small>",
     "vyfoť mě": "vyfoť mě <small>(take a photo of me)</small>",
     # slide 10
-    "Pod kapotou slePYše: dvě hlídky": "Under slePYš's hood: two guards",
+    "Pod kapotou slePYše: dvě kontroly": "Under slePYš's hood: two checks",
     "kontrola přes AST": "AST check",
     "· na počítači, když se dělají data": "· on the computer, while the data is made",
     "· AST = strom kódu, pustí jen povolené uzly · ř. 271–297 bez docstringu": "· AST = the code's tree, only allowed nodes pass · lines 271–297 without the docstring",
